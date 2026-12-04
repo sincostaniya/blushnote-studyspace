@@ -1,0 +1,3261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f48fb1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Taniya - Study Space" />
+  <title>| Taniya - Study Space</title>
+
+  <!-- Inline SVG Pink Bow Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffe4ef'/%3E%3Cpath d='M32 31 C24 19 10 18 11 31 C10 43 24 41 32 33 Z' fill='%23e85d8a'/%3E%3Cpath d='M32 31 C40 19 54 18 53 31 C54 43 40 41 32 33 Z' fill='%23e85d8a'/%3E%3Cpath d='M30 34 L21 51 L27 49 L32 37 Z' fill='%23f48fb1'/%3E%3Cpath d='M34 34 L43 51 L37 49 L32 37 Z' fill='%23f48fb1'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23ff9ebb' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: IBM Plex Mono, Quicksand, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. ALL-PINK DESIGN TOKENS & 3 THEMES
+       ========================================================================= */
+    :root,
+    [data-theme="pastel-blush"] {
+      --bg-main: #fff5f8;
+      --bg-sidebar: #ffe8f0;
+      --bg-card: #fffcfd;
+      --bg-card-hover: #fff0f6;
+      --bg-soft: #ffebf2;
+      --bg-input: #ffffff;
+      --bg-glass: rgba(255, 245, 248, 0.93);
+      --border: #f8c6d8;
+      --border-strong: #f09bb9;
+      --text: #4a2033;
+      --text-muted: #935d76;
+      --accent: #e85d8a;
+      --accent-soft: #ffd9e7;
+      --accent-on: #ffffff;
+      --callout-bg: #fad6e4;
+      --callout-border: #f3b3cb;
+      --callout-text: #6d2140;
+      --hl-bg: #ffc8de;
+      --hl-text: #561832;
+      --postit-bg: #fff0f6;
+      --battery-1: #ff8fb8;
+      --battery-2: #e85d8a;
+      --shadow: 0 10px 26px -10px rgba(232, 93, 138, 0.18);
+      --pattern-color: rgba(232, 93, 138, 0.12);
+    }
+
+    [data-theme="strawberry-milk"] {
+      --bg-main: #ffe6ef;
+      --bg-sidebar: #ffd2e3;
+      --bg-card: rgba(255, 249, 252, 0.92);
+      --bg-card-hover: #ffe0ec;
+      --bg-soft: #ffd7e7;
+      --bg-input: #ffffff;
+      --bg-glass: rgba(255, 230, 239, 0.95);
+      --border: #f3a6c3;
+      --border-strong: #e47aa3;
+      --text: #46182c;
+      --text-muted: #864864;
+      --accent: #d93870;
+      --accent-soft: #ffc0d8;
+      --accent-on: #ffffff;
+      --callout-bg: #f8bdd4;
+      --callout-border: #ed93b7;
+      --callout-text: #5c1433;
+      --hl-bg: #ffb5d2;
+      --hl-text: #4a122a;
+      --postit-bg: #ffe0ec;
+      --battery-1: #fa75a7;
+      --battery-2: #d93870;
+      --shadow: 0 12px 28px -10px rgba(217, 56, 112, 0.24);
+      --pattern-color: rgba(217, 56, 112, 0.13);
+    }
+
+    [data-theme="velvet-rose"] {
+      --bg-main: #1f1419;
+      --bg-sidebar: #26181f;
+      --bg-card: #2c1c23;
+      --bg-card-hover: #38232d;
+      --bg-soft: #36212b;
+      --bg-input: #23161c;
+      --bg-glass: rgba(44, 28, 35, 0.96);
+      --border: #523040;
+      --border-strong: #78455d;
+      --text: #fdecf3;
+      --text-muted: #c997ad;
+      --accent: #ff8fb3;
+      --accent-soft: rgba(255, 143, 179, 0.2);
+      --accent-on: #1f1419;
+      --callout-bg: #4d2637;
+      --callout-border: #703952;
+      --callout-text: #ffd8e6;
+      --hl-bg: rgba(255, 143, 179, 0.35);
+      --hl-text: #fff0f6;
+      --postit-bg: #39212c;
+      --battery-1: #e36594;
+      --battery-2: #a83c67;
+      --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --pattern-color: rgba(255, 143, 179, 0.11);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-main);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    body[data-font="sans"] { font-family: 'Quicksand', system-ui, -apple-system, sans-serif; }
+    body[data-font="serif"] { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Background Patterns */
+    body[data-pattern="dots"] #main-canvas {
+      background-image: radial-gradient(var(--pattern-color) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+    body[data-pattern="grid"] #main-canvas {
+      background-image:
+        linear-gradient(to right, var(--pattern-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--pattern-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    body[data-pattern="ribbon"] #main-canvas {
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 18px, var(--pattern-color) 18px, var(--pattern-color) 36px);
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-soft); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* =========================================================================
+       2. RESPONSIVE TABLET SHELL (PORTRAIT < 960px & LANDSCAPE >= 960px)
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    #sidebar {
+      width: 248px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.24s ease;
+      user-select: none;
+    }
+    #sidebar.collapsed-desktop { margin-left: -248px; }
+
+    #sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 20, 25, 0.38);
+      backdrop-filter: blur(2px);
+      z-index: 35;
+    }
+    #sidebar-backdrop.open { display: block; }
+
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #topbar {
+      height: 56px;
+      padding: 0 14px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    #main-canvas {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 18px 20px 115px 20px;
+    }
+
+    /* Landscape 3-Column Bento Dashboard (>= 960px) */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 262px minmax(0, 1fr) 280px;
+      gap: 18px;
+      align-items: start;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .dash-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Portrait Tablet & Mobile (< 960px) */
+    @media (max-width: 959px) {
+      #sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 272px;
+        transform: translateX(-100%);
+        margin-left: 0 !important;
+        box-shadow: var(--shadow);
+      }
+      #sidebar.open-mobile { transform: translateX(0); }
+      #main-canvas { padding: 14px 12px 125px 12px; }
+      .dash-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .classes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .classes-grid { grid-template-columns: 1fr; }
+      .hide-xs { display: none !important; }
+    }
+
+    /* =========================================================================
+       3. UI COMPONENTS
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 14px; }
+    .callout {
+      background: var(--callout-bg);
+      border: 1px solid var(--callout-border);
+      color: var(--callout-text);
+      border-radius: 14px;
+    }
+    .empty-dashed {
+      border: 2px dashed var(--border-strong);
+      background: var(--bg-soft);
+      border-radius: 18px;
+      padding: 26px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+    .btn-sm { min-height: 32px; padding: 4px 10px; font-size: 11px; border-radius: 10px; }
+    .btn-icon { width: 40px; height: 40px; padding: 0; border-radius: 12px; }
+    .btn-pink {
+      background: var(--accent);
+      color: var(--accent-on);
+      border-color: transparent;
+    }
+    .btn-pink:hover { filter: brightness(0.94); transform: translateY(-1px); background: var(--accent); border-color: transparent; }
+    .btn-soft { background: var(--bg-soft); color: var(--accent); border-color: var(--border); }
+    .btn-danger { color: #e11d48; border-color: rgba(225, 29, 72, 0.28); }
+    .btn-danger:hover { background: #e11d48; color: #fff; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    input.field, select.field, textarea.field {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+    input.field:focus, select.field:focus, textarea.field:focus { border-color: var(--accent); }
+
+    input.clean, textarea.clean {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: inherit;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .pink-check {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      width: 100%;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+    .nav-item:hover { background: var(--bg-card-hover); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+    /* Minimal Frosted Pink Ribbon Placeholder (Zero Cat Graphic) */
+    .ribbon-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, var(--bg-soft) 0%, var(--accent-soft) 55%, var(--callout-bg) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .ribbon-placeholder.square { aspect-ratio: 4 / 3; }
+    .ribbon-placeholder::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .media-box.square { aspect-ratio: 4 / 3; }
+    .media-box iframe, .media-box img {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      object-fit: cover;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .battery-card {
+      background: linear-gradient(155deg, var(--battery-1), var(--battery-2));
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .rich-block {
+      outline: none;
+      min-height: 1.5em;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .rich-block:empty::before {
+      content: attr(data-placeholder);
+      color: var(--text-muted);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    mark.pink-hl {
+      background: var(--hl-bg);
+      color: var(--hl-text);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* =========================================================================
+       4. PERSISTENT ALWAYS-ON SPOTIFY DOCK (NEVER UNMOUNTS)
+       ========================================================================= */
+    #spotify-dock-root {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+    #spotify-panel {
+      width: 332px;
+      min-width: 300px;
+      max-width: calc(100vw - 24px);
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform-origin: bottom right;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+    }
+    #spotify-panel.is-min {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.95);
+    }
+    #spotify-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    #spotify-pill-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    /* Floating Quick Add Button */
+    #quick-add-fab {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 34;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-on);
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (min-width: 960px) {
+      #quick-add-fab { left: 264px; }
+      #sidebar.collapsed-desktop ~ .main-col #quick-add-fab { left: 16px; }
+    }
+
+    /* Slide-Over Day Drawer */
+    #day-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 20, 25, 0.35);
+      backdrop-filter: blur(2px);
+      z-index: 48;
+      display: none;
+    }
+    #day-drawer-backdrop.open { display: block; }
+    #day-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 370px;
+      max-width: 94vw;
+      background: var(--bg-card);
+      border-left: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      z-index: 49;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #day-drawer.open { transform: translateX(0); }
+
+    /* Modal & Slash Menu */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 20, 25, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-box.wide { max-width: 650px; }
+
+    #slash-menu {
+      position: fixed;
+      z-index: 60;
+      width: 245px;
+      max-height: 280px;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    #toast-root {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    /* Tables, Kanban & Calendar */
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-card); }
+    table.pink-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 600px; }
+    table.pink-table th { text-align: left; padding: 10px 12px; background: var(--bg-soft); color: var(--text-muted); border-bottom: 1px solid var(--border); font-weight: 700; }
+    table.pink-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table.pink-table tr:last-child td { border-bottom: none; }
+
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(210px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .kanban-col {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cal-grid-7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .cal-cell {
+      min-height: 86px;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease;
+    }
+    .cal-cell:hover { border-color: var(--accent); }
+    .cal-cell.is-today { border: 2px solid var(--accent); background: var(--bg-card-hover); }
+
+    /* =========================================================================
+       5. CLEAN PRINT / SAVE AS PDF
+       ========================================================================= */
+    @media print {
+      #sidebar, #sidebar-backdrop, #topbar, #spotify-dock-root, #quick-add-fab,
+      #day-drawer, #day-drawer-backdrop, #modal-root, #slash-menu, #toast-root,
+      .no-print {
+        display: none !important;
+      }
+      html, body, .app-shell, .main-col, #main-canvas {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #2b141e !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .card { box-shadow: none !important; border: 1px solid #f2b5cc !important; }
+    }
+  </style>
+</head>
+<body data-theme="pastel-blush" data-font="mono" data-pattern="solid">
+
+<div class="app-shell">
+  <!-- Mobile / Portrait Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="App.toggleSidebar(false)"></div>
+
+  <!-- =======================================================================
+       LEFT SIDEBAR
+       ======================================================================= -->
+  <aside id="sidebar">
+    <!-- Workspace Header -->
+    <div style="padding:12px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+        <button id="ws-emoji-btn" onclick="App.openEmojiPicker('workspace')" style="background:none; border:none; font-size:20px; cursor:pointer; padding:2px;" title="Change icon">🎀</button>
+        <input id="ws-name-input" type="text" class="clean" style="font-weight:700; font-size:12px;" oninput="App.updateWorkspaceName(this.value)" />
+      </div>
+      <button class="btn btn-icon btn-sm" onclick="App.toggleSidebar(false)" title="Collapse sidebar">‹</button>
+    </div>
+
+    <!-- Quick Search & Main Navigation Tabs -->
+    <div style="padding:10px; display:flex; flex-direction:column; gap:4px;">
+      <button class="btn" style="justify-content:space-between; width:100%;" onclick="App.openSearchModal()">
+        <span>🔍 Quick Search</span>
+        <span style="font-size:10px; color:var(--text-muted); background:var(--bg-soft); padding:2px 6px; border-radius:6px;">⌘K</span>
+      </button>
+      <div id="sidebar-nav" style="display:flex; flex-direction:column; gap:3px; margin-top:4px;"></div>
+    </div>
+
+    <!-- Semesters & Classes Tree -->
+    <div style="flex:1; overflow-y:auto; padding:0 10px 12px 10px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 4px;">
+        <span style="font-size:10px; font-weight:700; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.05em;">Classes</span>
+        <button class="btn btn-sm btn-soft" style="min-height:26px; padding:2px 8px;" onclick="App.openClassModal()">+ New</button>
+      </div>
+      <div id="sidebar-sem-select" style="margin-bottom:8px;"></div>
+      <div id="sidebar-class-list" style="display:flex; flex-direction:column; gap:3px;"></div>
+    </div>
+
+    <!-- Sidebar Footer: Backup, Restore & Customize -->
+    <div style="padding:10px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:6px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <button class="btn btn-sm btn-soft" onclick="App.exportJSON()">💾 Backup</button>
+        <label class="btn btn-sm" style="margin:0;">
+          📂 Restore
+          <input type="file" accept=".json" onchange="App.importJSONFile(event)" style="display:none;" />
+        </label>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted); padding:0 4px;">
+        <span id="save-status" style="color:var(--accent); font-weight:700;">Saved ✓</span>
+        <button onclick="App.openCustomizeModal()" style="background:none; border:none; color:var(--accent); font-size:10px; font-weight:700; cursor:pointer; text-decoration:underline;">🎨 Customize Space</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       MAIN CONTENT COLUMN
+       ======================================================================= -->
+  <div class="main-col">
+    <!-- Top Sticky Header -->
+    <header id="topbar">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+        <button class="btn btn-icon" onclick="App.toggleSidebar()" title="Menu">☰</button>
+        <div id="topbar-crumbs" style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+        <!-- Simultaneous Live Pomodoro Pill -->
+        <div id="topbar-pomo-pill" style="display:none; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--border-strong); font-size:11px; font-weight:700; color:var(--accent);">
+          <span>🍅</span>
+          <span id="tp-time">25:00</span>
+          <button onclick="App.togglePomo()" id="tp-btn" style="background:var(--bg-card); border:none; border-radius:999px; padding:2px 7px; cursor:pointer; font-size:10px; color:var(--text);">⏸</button>
+        </div>
+        <div id="topbar-actions" style="display:flex; align-items:center; gap:6px;"></div>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Canvas -->
+    <main id="main-canvas"></main>
+
+    <!-- Floating + Quick Add Button -->
+    <button id="quick-add-fab" class="no-print" onclick="App.openQuickAddModal()">＋ Quick Add</button>
+  </div>
+</div>
+
+<!-- =========================================================================
+     ALWAYS-ON PERSISTENT SPOTIFY DOCK (CSS-ONLY MINIMIZE, NEVER UNMOUNTS)
+     ========================================================================= -->
+<div id="spotify-dock-root" class="no-print">
+  <div id="spotify-panel" class="is-min">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+      <div style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:6px;">
+        <span>🎧</span><span>Spotify Studio</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:4px;">
+        <button id="sp-size-btn" class="btn btn-sm btn-soft" onclick="SpotifyDock.toggleSize()">Full ↕</button>
+        <button class="btn btn-sm" onclick="SpotifyDock.openPlaylistModal()">+ Add</button>
+        <button class="btn btn-sm" onclick="SpotifyDock.setOpen(false)" title="Minimize (music keeps playing)">―</button>
+      </div>
+    </div>
+
+    <!-- One-Tap Pink Playlist Switcher Pills -->
+    <div id="sp-pills" style="display:flex; flex-wrap:wrap; gap:5px; max-height:74px; overflow-y:auto;"></div>
+
+    <!-- Persistent Iframe + Empty State -->
+    <div id="sp-empty" style="padding:18px 12px; border-radius:14px; border:1.5px dashed var(--border-strong); background:var(--bg-soft); text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px;">
+      <div style="font-size:12px; font-weight:700; color:var(--accent);">No Spotify playlists added yet 🎧</div>
+      <div style="font-size:10px; color:var(--text-muted);">Paste any public Spotify playlist, album, or track link to play while studying.</div>
+      <button class="btn btn-sm btn-pink" onclick="SpotifyDock.openPlaylistModal()">+ Add Spotify Link</button>
+    </div>
+    <div id="sp-frame-wrap" style="display:none; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:var(--bg-card);">
+      <iframe
+        id="sp-iframe"
+        style="border-radius:12px; display:block;"
+        width="100%"
+        height="152"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="Spotify Player"
+      ></iframe>
+    </div>
+    <div style="font-size:10px; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
+      <span>Sign in at open.spotify.com for full tracks</span>
+      <button id="sp-edit-btn" onclick="SpotifyDock.openEditActive()" style="display:none; background:none; border:none; color:var(--accent); font-weight:700; font-size:10px; cursor:pointer;">✎ Edit</button>
+    </div>
+  </div>
+
+  <button id="spotify-pill-btn" onclick="SpotifyDock.toggleOpen()">
+    <span style="width:8px; height:8px; border-radius:999px; background:var(--accent);"></span>
+    <span>🎧 <span id="sp-pill-label" style="color:var(--accent);">Spotify</span></span>
+    <span id="sp-pill-arrow" style="font-size:10px; color:var(--text-muted);">▲</span>
+  </button>
+</div>
+
+<!-- Slide-Over Day Task Drawer -->
+<div id="day-drawer-backdrop" onclick="App.closeDayDrawer()"></div>
+<aside id="day-drawer"></aside>
+
+<!-- Modals, Slash Menu & Toasts -->
+<div id="modal-root"></div>
+<div id="slash-menu"></div>
+<div id="toast-root"></div>
+
+<script>
+(function () {
+  // Fresh clean-slate localStorage key so old preview data never bleeds in
+  const STORAGE_KEY = 'taniya_studyspace_clean_v3';
+
+  // ===========================================================================
+  // UTILITIES
+  // ===========================================================================
+  const uid = () => 'id_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function sanitizeRich(dirty) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = dirty || '';
+    const allowed = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'MARK', 'BR', 'SPAN']);
+    (function walk(node) {
+      for (const ch of Array.from(node.childNodes)) {
+        if (ch.nodeType === 3) continue;
+        if (ch.nodeType === 1) {
+          if (!allowed.has(ch.tagName)) {
+            node.replaceChild(document.createTextNode(ch.textContent || ''), ch);
+          } else {
+            Array.from(ch.attributes).forEach(a => {
+              if (!(ch.tagName === 'MARK' && a.name === 'class' && a.value === 'pink-hl')) ch.removeAttribute(a.name);
+            });
+            if (ch.tagName === 'MARK') ch.className = 'pink-hl';
+            walk(ch);
+          }
+        } else {
+          node.removeChild(ch);
+        }
+      }
+    })(tmp);
+    return tmp.innerHTML;
+  }
+
+  function stripHtml(html) {
+    const d = document.createElement('div');
+    d.innerHTML = html || '';
+    return (d.textContent || '').trim();
+  }
+
+  function todayISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function dateOffset(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function isoWeekKey(date = new Date()) {
+    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+  }
+
+  function daysUntil(iso) {
+    if (!iso) return null;
+    const t = new Date(todayISO() + 'T00:00:00');
+    const target = new Date(iso + 'T00:00:00');
+    return Math.round((target - t) / 86400000);
+  }
+
+  function extractPinterestId(url) {
+    if (!url || typeof url !== 'string') return null;
+    const m = url.trim().match(/pinterest\.[a-z.]+\/pin\/(?:[^/?#]*--)?(\d{6,25})/i) || url.trim().match(/\/pin\/(\d{6,25})/i) || url.trim().match(/^(\d{10,25})$/);
+    return m ? m[1] : null;
+  }
+
+  function toSpotifyEmbed(raw) {
+    if (!raw) return null;
+    const m = String(raw).trim().match(/open\.spotify\.com\/(?:embed\/)?(?:intl-[a-z-]+\/)?(playlist|album|track|episode|show)\/([a-zA-Z0-9]+)/i);
+    return m ? `https://open.spotify.com/embed/${m[1].toLowerCase()}/${m[2]}?utm_source=generator` : null;
+  }
+
+  function compressImage(file, maxW = 720) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onerror = () => reject();
+      r.onload = (ev) => {
+        const img = new Image();
+        img.onerror = () => resolve(ev.target.result);
+        img.onload = () => {
+          const scale = Math.min(1, maxW / img.width);
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
+  // ===========================================================================
+  // CONSTANTS & ONE-CLICK NOTE TEMPLATES
+  // ===========================================================================
+  const STATUS_LIST = ['Not Started', 'In Progress', 'Done'];
+  const PROJECT_COLS = ['Researching', 'Drafting', 'Submitted', 'Done'];
+  const EMOJIS = ['🎀', '🌸', '🩷', '✨', '⚖️', '📚', '🍓', '💌', '📝', '🎯', '🌷', '🦢', '💻', '🧠', '📌', '🩰', '🎧', '☕'];
+  const MOODS = ['🌸', '✨', '🍓', '😌', '💪', '😴', '🥹', '🎀'];
+  const DAYS_MON_SAT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const ACCENT_PRESETS = [
+    { name: 'Sakura', hex: '#e85d8a' },
+    { name: 'Baby Pink', hex: '#f48fb1' },
+    { name: 'Dusty Rose', hex: '#c96b88' },
+    { name: 'Cherry Blossom', hex: '#d93870' }
+  ];
+
+  const GPA_SCALES = {
+    '8': [
+      { grade: 'O', pts: 8 }, { grade: 'A+', pts: 7 }, { grade: 'A', pts: 6 },
+      { grade: 'B+', pts: 5 }, { grade: 'B', pts: 4 }, { grade: 'C', pts: 3 }, { grade: 'F', pts: 0 }
+    ],
+    '10': [
+      { grade: 'O', pts: 10 }, { grade: 'A+', pts: 9 }, { grade: 'A', pts: 8 },
+      { grade: 'B+', pts: 7 }, { grade: 'B', pts: 6 }, { grade: 'C', pts: 5 }, { grade: 'F', pts: 0 }
+    ],
+    '4': [
+      { grade: 'A', pts: 4.0 }, { grade: 'A-', pts: 3.7 }, { grade: 'B+', pts: 3.3 },
+      { grade: 'B', pts: 3.0 }, { grade: 'C+', pts: 2.3 }, { grade: 'C', pts: 2.0 }, { grade: 'F', pts: 0 }
+    ]
+  };
+
+  const NOTE_TEMPLATES = {
+    lecture: {
+      name: 'Lecture Notes',
+      icon: '📖',
+      blocks: () => [
+        { id: uid(), type: 'callout', emoji: '📅', content: `<b>Date:</b> ${todayISO()} &nbsp;|&nbsp; <b>Topic:</b> ` },
+        { id: uid(), type: 'h2', content: 'Key Concepts' },
+        { id: uid(), type: 'bullet', content: '' },
+        { id: uid(), type: 'h2', content: 'Highlighted Takeaways' },
+        { id: uid(), type: 'callout', emoji: '🩷', content: '<mark class="pink-hl">Key takeaway...</mark>' },
+        { id: uid(), type: 'toggle', content: 'Active Recall Question', details: '', open: false }
+      ]
+    },
+    irac: {
+      name: 'Case Brief / IRAC',
+      icon: '⚖️',
+      blocks: () => [
+        { id: uid(), type: 'callout', emoji: '⚖️', content: '<b>Citation & Court:</b> ' },
+        { id: uid(), type: 'h2', content: '1. Material Facts' },
+        { id: uid(), type: 'text', content: '' },
+        { id: uid(), type: 'h2', content: '2. Issues' },
+        { id: uid(), type: 'bullet', content: '' },
+        { id: uid(), type: 'h2', content: '3. Ratio Decidendi & Held' },
+        { id: uid(), type: 'callout', emoji: '🩷', content: '<b>Ratio:</b> ' },
+        { id: uid(), type: 'toggle', content: 'Exam Angle', details: '', open: false }
+      ]
+    },
+    statute: {
+      name: 'Reading / Statute',
+      icon: '📜',
+      blocks: () => [
+        { id: uid(), type: 'callout', emoji: '📜', content: '<b>Section / Provision:</b> ' },
+        { id: uid(), type: 'h2', content: 'Essential Ingredients' },
+        { id: uid(), type: 'bullet', content: '' },
+        { id: uid(), type: 'h2', content: 'Exceptions' },
+        { id: uid(), type: 'bullet', content: '' },
+        { id: uid(), type: 'toggle', content: 'Landmark Cases', details: '', open: false }
+      ]
+    },
+    essay: {
+      name: 'Assignment Outline',
+      icon: '✍️',
+      blocks: () => [
+        { id: uid(), type: 'callout', emoji: '🎯', content: '<b>Thesis:</b> ' },
+        { id: uid(), type: 'h2', content: 'Structure' },
+        { id: uid(), type: 'todo', content: 'Introduction', checked: false },
+        { id: uid(), type: 'todo', content: 'Body Arguments', checked: false },
+        { id: uid(), type: 'todo', content: 'Conclusion & Citations', checked: false }
+      ]
+    }
+  };
+
+  const SLASH_CMDS = [
+    { type: 'text',     label: 'Paragraph',     icon: '¶' },
+    { type: 'h1',       label: 'Heading 1',     icon: 'H1' },
+    { type: 'h2',       label: 'Heading 2',     icon: 'H2' },
+    { type: 'h3',       label: 'Heading 3',     icon: 'H3' },
+    { type: 'bullet',   label: 'Bullet List',   icon: '•' },
+    { type: 'numbered', label: 'Numbered List', icon: '1.' },
+    { type: 'todo',     label: 'To-Do',         icon: '☑' },
+    { type: 'toggle',   label: 'Toggle Q&A',    icon: '▸' },
+    { type: 'callout',  label: 'Pink Callout',  icon: '🩷' },
+    { type: 'quote',    label: 'Quote',         icon: '❝' },
+    { type: 'divider',  label: 'Divider',       icon: '―' }
+  ];
+
+  // ===========================================================================
+  // 100% CLEAN BLANK SLATE STATE
+  // ===========================================================================
+  function createCleanSlate() {
+    const sem1 = 'sem_current';
+    return {
+      workspaceName: "Taniya's Space",
+      workspaceEmoji: '🎀',
+      dashboardTitle: '| Taniya - Study Space',
+      theme: 'pastel-blush',
+      accentHex: '',
+      font: 'mono',
+      pattern: 'solid',
+      focusStripOpen: true,
+      widgets: {
+        affirmation: true,
+        focusStrip: true,
+        moodFrame: true,
+        pomodoro: true,
+        ambient: true,
+        miniCal: true,
+        reminders: true,
+        exams: true,
+        hydration: true,
+        scratchpad: true,
+        battery: true
+      },
+      affirmationIndex: 0,
+      affirmations: ['I am hardworking and everything works out for me.'],
+      moodFrameMedia: '',
+      scratchpad: '',
+      hydration: 0,
+      pomoConfig: { focus: 25, short: 5, long: 15 },
+      studyLog: {},
+      spotify: {
+        activeId: '',
+        size: 'compact',
+        playlists: []
+      },
+      semesters: [
+        { id: sem1, name: 'Current Semester', archived: false }
+      ],
+      activeSemesterId: sem1,
+      classes: [],
+      tasks: [],
+      reminders: [],
+      exams: [],
+      timetable: [],
+      projects: [],
+      habits: [],
+      habitChecks: {},
+      moods: {},
+      gpaScale: '8',
+      prevCgpa: 0,
+      prevCredits: 0,
+      gpaCourses: []
+    };
+  }
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          const def = createCleanSlate();
+          return {
+            ...def,
+            ...parsed,
+            widgets: { ...def.widgets, ...(parsed.widgets || {}) },
+            spotify: { ...def.spotify, ...(parsed.spotify || {}) },
+            pomoConfig: { ...def.pomoConfig, ...(parsed.pomoConfig || {}) }
+          };
+        }
+      }
+    } catch {}
+    return createCleanSlate();
+  }
+
+  function processRecurringReminders() {
+    const today = todayISO();
+    const wk = isoWeekKey();
+    let changed = false;
+    (state.reminders || []).forEach(r => {
+      if (r.recurrence === 'daily' && r.lastReset !== today) {
+        r.done = false;
+        r.lastReset = today;
+        changed = true;
+      } else if (r.recurrence === 'weekly' && r.lastReset !== wk) {
+        r.done = false;
+        r.lastReset = wk;
+        changed = true;
+      }
+    });
+    if (changed) saveState();
+  }
+
+  let saveTimer = null;
+  function saveState() {
+    const el = document.getElementById('save-status');
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (el) {
+        el.textContent = 'Saving...';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { el.textContent = 'Saved ✓'; }, 280);
+      }
+    } catch {
+      showToast('Storage almost full! Export a JSON backup.');
+    }
+  }
+
+  // ===========================================================================
+  // RUNTIME UI STATE
+  // ===========================================================================
+  const ui = {
+    tab: 'home', // home | calendar | timetable | projects | habits | class | topic
+    activeClassId: null,
+    activeTopicId: null,
+    classDbView: 'table', // table | board | calendar | stats
+    calMode: 'month',     // month | week
+    calDate: new Date(),
+    miniCalDate: new Date(),
+    habitDate: new Date(),
+    drawerDate: null,
+    slashCtx: null,
+    pomo: { mode: 'focus', total: 25 * 60, left: 25 * 60, running: false, started: false, timer: null },
+    flashcards: { cards: [], idx: 0, flipped: false, mastered: 0 }
+  };
+
+  // ===========================================================================
+  // TOASTS & MODALS
+  // ===========================================================================
+  function showToast(msg) {
+    const root = document.getElementById('toast-root');
+    const div = document.createElement('div');
+    div.className = 'toast-msg';
+    div.textContent = '🌸 ' + msg;
+    root.appendChild(div);
+    setTimeout(() => { div.style.opacity = '0'; div.style.transition = 'opacity 0.25s'; setTimeout(() => div.remove(), 260); }, 2500);
+  }
+
+  function openModal(html, wide = false) {
+    document.getElementById('modal-root').innerHTML = `
+      <div class="modal-backdrop" onclick="App.closeModal()">
+        <div class="modal-box ${wide ? 'wide' : ''}" onclick="event.stopPropagation()">${html}</div>
+      </div>
+    `;
+  }
+  function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+
+  // ===========================================================================
+  // ALWAYS-ON SPOTIFY DOCK (0 DEFAULT PLAYLISTS, CSS-ONLY MINIMIZE)
+  // ===========================================================================
+  const SpotifyDock = {
+    open: false,
+    loadedSrc: '',
+    init() {
+      this.renderPills();
+      this.syncIframe();
+      this.syncSize();
+      this.syncVisibility();
+    },
+    getActive() {
+      const list = state.spotify.playlists || [];
+      return list.find(p => p.id === state.spotify.activeId) || list[0] || null;
+    },
+    syncIframe() {
+      const pl = this.getActive();
+      const iframe = document.getElementById('sp-iframe');
+      const wrap = document.getElementById('sp-frame-wrap');
+      const empty = document.getElementById('sp-empty');
+      const editBtn = document.getElementById('sp-edit-btn');
+      const lbl = document.getElementById('sp-pill-label');
+
+      if (!pl) {
+        if (wrap) wrap.style.display = 'none';
+        if (empty) empty.style.display = 'flex';
+        if (editBtn) editBtn.style.display = 'none';
+        if (lbl) lbl.textContent = 'Spotify';
+        this.loadedSrc = '';
+        if (iframe) iframe.src = 'about:blank';
+        return;
+      }
+
+      if (wrap) wrap.style.display = 'block';
+      if (empty) empty.style.display = 'none';
+      if (editBtn) editBtn.style.display = 'inline';
+      if (lbl) lbl.textContent = pl.name;
+
+      const src = toSpotifyEmbed(pl.url);
+      if (src && this.loadedSrc !== src) {
+        this.loadedSrc = src;
+        iframe.src = src;
+      }
+    },
+    syncSize() {
+      const isFull = state.spotify.size === 'full';
+      const iframe = document.getElementById('sp-iframe');
+      const btn = document.getElementById('sp-size-btn');
+      if (iframe) iframe.height = isFull ? '352' : '152';
+      if (btn) btn.textContent = isFull ? 'Compact ↕' : 'Full ↕';
+    },
+    syncVisibility() {
+      const p = document.getElementById('spotify-panel');
+      const a = document.getElementById('sp-pill-arrow');
+      if (p) { p.classList.toggle('is-open', this.open); p.classList.toggle('is-min', !this.open); }
+      if (a) a.textContent = this.open ? '▼' : '▲';
+    },
+    toggleOpen() { this.open = !this.open; this.syncVisibility(); },
+    setOpen(v) { this.open = !!v; this.syncVisibility(); },
+    toggleSize() { state.spotify.size = state.spotify.size === 'full' ? 'compact' : 'full'; saveState(); this.syncSize(); },
+    select(id) { state.spotify.activeId = id; saveState(); this.renderPills(); this.syncIframe(); },
+    renderPills() {
+      const el = document.getElementById('sp-pills');
+      if (!el) return;
+      const list = state.spotify.playlists || [];
+      el.innerHTML = list.map(pl => {
+        const act = pl.id === state.spotify.activeId;
+        return `
+          <div style="display:inline-flex; align-items:center; border-radius:999px; border:1px solid ${act ? 'transparent' : 'var(--border)'}; background:${act ? 'var(--accent)' : 'var(--bg-soft)'}; color:${act ? 'var(--accent-on)' : 'var(--text)'}; font-size:11px; font-weight:700;">
+            <button onclick="SpotifyDock.select('${pl.id}')" style="background:none; border:none; color:inherit; font:inherit; padding:4px 8px; cursor:pointer;">${escapeHtml(pl.emoji)} ${escapeHtml(pl.name)}</button>
+            <button onclick="SpotifyDock.remove('${pl.id}')" style="background:none; border:none; color:inherit; padding:4px 7px 4px 0; cursor:pointer; opacity:0.8;">×</button>
+          </div>
+        `;
+      }).join('');
+    },
+    openEditActive() { const a = this.getActive(); if (a) this.openPlaylistModal(a.id); },
+    openPlaylistModal(editId = '') {
+      const ex = editId ? state.spotify.playlists.find(p => p.id === editId) : null;
+      openModal(`
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b>🎧 ${ex ? 'Edit' : 'Add'} Spotify Link</b>
+          <button class="btn btn-sm" onclick="App.closeModal()">✕</button>
+        </div>
+        <form onsubmit="SpotifyDock.saveModal(event,'${editId}')" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:grid; grid-template-columns:64px 1fr; gap:8px;">
+            <input id="spm-em" class="field" style="text-align:center;" value="${escapeHtml(ex?.emoji || '🎀')}" />
+            <input id="spm-name" class="field" required placeholder="Shortcut name (e.g., Study Vibe)" value="${escapeHtml(ex?.name || '')}" />
+          </div>
+          <input id="spm-url" class="field" required type="url" placeholder="https://open.spotify.com/playlist/..." value="${escapeHtml(ex?.url || '')}" />
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn" onclick="App.closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-pink">Save</button>
+          </div>
+        </form>
+      `);
+    },
+    saveModal(e, editId) {
+      e.preventDefault();
+      const emoji = document.getElementById('spm-em').value.trim() || '🎵';
+      const name = document.getElementById('spm-name').value.trim();
+      const url = document.getElementById('spm-url').value.trim();
+      if (!toSpotifyEmbed(url)) { showToast('Paste a valid open.spotify.com link'); return; }
+      if (editId) {
+        const pl = state.spotify.playlists.find(p => p.id === editId);
+        if (pl) Object.assign(pl, { emoji, name, url });
+      } else {
+        const np = { id: uid(), emoji, name, url };
+        state.spotify.playlists.push(np);
+        state.spotify.activeId = np.id;
+      }
+      saveState(); closeModal(); this.renderPills(); this.syncIframe();
+      showToast('Spotify link saved 🎧');
+    },
+    remove(id) {
+      state.spotify.playlists = state.spotify.playlists.filter(p => p.id !== id);
+      if (state.spotify.activeId === id) state.spotify.activeId = state.spotify.playlists[0]?.id || '';
+      saveState(); this.renderPills(); this.syncIframe();
+    }
+  };
+  window.SpotifyDock = SpotifyDock;
+
+  // ===========================================================================
+  // OFFLINE COZY AMBIENT SOUND MIXER (WEB AUDIO API)
+  // ===========================================================================
+  const AmbientMixer = {
+    ctx: null,
+    channels: {
+      rain:    { playing: false, vol: 0.25, node: null, gain: null },
+      brown:   { playing: false, vol: 0.22, node: null, gain: null },
+      library: { playing: false, vol: 0.20, node: null, gain: null }
+    },
+    ensureCtx() {
+      if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+    },
+    toggle(key) {
+      const ch = this.channels[key];
+      if (!ch) return;
+      if (ch.playing) {
+        try { ch.node?.stop(); ch.node?.disconnect(); ch.gain?.disconnect(); } catch {}
+        ch.playing = false;
+      } else {
+        this.ensureCtx();
+        const sr = this.ctx.sampleRate;
+        const buf = this.ctx.createBuffer(1, sr * 3, sr);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < data.length; i++) {
+          const white = Math.random() * 2 - 1;
+          if (key === 'brown') {
+            data[i] = (last + 0.02 * white) / 1.02;
+            last = data[i];
+            data[i] *= 3.0;
+          } else if (key === 'rain') {
+            data[i] = white * 0.45;
+          } else {
+            data[i] = (last + 0.05 * white) / 1.05;
+            last = data[i];
+            data[i] *= 1.8;
+          }
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = key === 'rain' ? 'bandpass' : 'lowpass';
+        filter.frequency.value = key === 'rain' ? 1100 : key === 'brown' ? 280 : 480;
+
+        const gain = this.ctx.createGain();
+        gain.gain.value = ch.vol;
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start();
+        ch.node = src;
+        ch.gain = gain;
+        ch.playing = true;
+      }
+      renderMain();
+    },
+    setVol(key, v) {
+      const ch = this.channels[key];
+      if (!ch) return;
+      ch.vol = Number(v);
+      if (ch.gain) ch.gain.gain.value = ch.vol;
+    }
+  };
+  window.AmbientMixer = AmbientMixer;
+
+  // ===========================================================================
+  // UNIFIED CALENDAR & DEADLINES AGGREGATOR (BIDIRECTIONAL SYNC)
+  // ===========================================================================
+  function getAllSyncedEvents() {
+    const events = [];
+    (state.tasks || []).forEach(t => {
+      if (t.date) events.push({ kind: 'task', id: t.id, title: t.title, date: t.date, done: !!t.done, color: '#f48fb1', badge: '✨ Task' });
+    });
+    (state.classes || []).forEach(cls => {
+      (cls.todos || []).forEach(td => {
+        if (td.due) events.push({ kind: 'classTodo', id: td.id, clsId: cls.id, title: `${cls.icon || '🎀'} ${td.topic}`, date: td.due, done: td.status === 'Done', color: '#e85d8a', badge: `📚 ${cls.name}` });
+      });
+    });
+    (state.exams || []).forEach(ex => {
+      if (ex.date) events.push({ kind: 'exam', id: ex.id, title: `🎯 ${ex.title}`, date: ex.date, done: false, color: '#d93870', badge: '🎯 Exam' });
+    });
+    (state.projects || []).forEach(pr => {
+      if (pr.due) events.push({ kind: 'project', id: pr.id, title: `💼 ${pr.title}`, date: pr.due, done: pr.status === 'Done', color: '#b565a7', badge: `💼 ${pr.kind || 'Project'}` });
+    });
+    return events;
+  }
+
+  function getEventsForDate(iso) {
+    return getAllSyncedEvents().filter(e => e.date === iso);
+  }
+
+  // ===========================================================================
+  // MEDIA RENDERER (MINIMAL FROSTED PINK RIBBON PLACEHOLDER)
+  // ===========================================================================
+  function renderMedia(val, square = false) {
+    const v = (val || '').trim();
+    const cls = square ? 'square' : '';
+    const pinId = extractPinterestId(v);
+    if (pinId) {
+      return `<div class="media-box ${cls}"><iframe src="https://assets.pinterest.com/ext/embed.html?id=${encodeURIComponent(pinId)}" frameborder="0" scrolling="no" loading="lazy" allow="autoplay; fullscreen"></iframe></div>`;
+    }
+    if (/^(https?:\/\/|data:image\/)/i.test(v)) {
+      return `<div class="media-box ${cls}"><img src="${escapeHtml(v)}" alt="Cover" loading="lazy" onerror="this.style.display='none'" /></div>`;
+    }
+    return `
+      <div class="ribbon-placeholder ${cls}">
+        <div style="font-size:26px; line-height:1;">🎀</div>
+        <div style="font-size:11px; font-weight:700; color:var(--accent);">Pinterest Pin / Aesthetic Cover</div>
+        <div style="font-size:10px; color:var(--text-muted);">Tap ✎ Edit to paste a Pin URL or upload</div>
+      </div>
+    `;
+  }
+
+  // ===========================================================================
+  // REAL-TIME PINK BATTERY LIFE PROGRESS (YEAR, MONTH, WEEK, DAY, QUARTER)
+  // ===========================================================================
+  function renderBatteryWidget() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const yearPct = Math.round(((now - new Date(y, 0, 1)) / (new Date(y + 1, 0, 1) - new Date(y, 0, 1))) * 100);
+    const monthPct = Math.round(((now - new Date(y, now.getMonth(), 1)) / (new Date(y, now.getMonth() + 1, 1) - new Date(y, now.getMonth(), 1))) * 100);
+    const dow = (now.getDay() + 6) % 7;
+    const weekPct = Math.round(((now - new Date(y, now.getMonth(), now.getDate() - dow)) / (7 * 86400000)) * 100);
+    const dayPct = Math.round(((now - new Date(y, now.getMonth(), now.getDate())) / 86400000) * 100);
+    const qm = Math.floor(now.getMonth() / 3) * 3;
+    const quarterPct = Math.round(((now - new Date(y, qm, 1)) / (new Date(y, qm + 3, 1) - new Date(y, qm, 1))) * 100);
+
+    const rows = [
+      ['Year', yearPct], ['Month', monthPct], ['Week', weekPct],
+      ['Day', dayPct], ['Quarter', quarterPct]
+    ];
+
+    return `
+      <div class="battery-card">
+        <div style="font-size:11px; font-weight:700; margin-bottom:10px;">🔋 life progress</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${rows.map(([lbl, pct]) => {
+            const w = Math.max(2, Math.min(44, Math.round((pct / 100) * 44)));
+            return `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <svg width="56" height="22" viewBox="0 0 58 24">
+                  <rect x="2" y="3" width="48" height="18" rx="5" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="2"/>
+                  <rect x="52" y="8" width="4" height="8" rx="2" fill="#fff"/>
+                  <rect x="4" y="5" width="${w}" height="14" rx="3" fill="#fff"/>
+                </svg>
+                <div style="text-align:right; font-size:11px; font-weight:700;">${lbl}: ${pct}%</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ===========================================================================
+  // APPEARANCE & SHELL RENDERING
+  // ===========================================================================
+  function applyThemeAndFonts() {
+    document.body.setAttribute('data-theme', state.theme || 'pastel-blush');
+    document.body.setAttribute('data-font', state.font || 'mono');
+    document.body.setAttribute('data-pattern', state.pattern || 'solid');
+    if (state.accentHex) document.documentElement.style.setProperty('--accent', state.accentHex);
+    else document.documentElement.style.removeProperty('--accent');
+
+    document.title = state.dashboardTitle || '| Taniya - Study Space';
+    const wsIn = document.getElementById('ws-name-input');
+    const wsEm = document.getElementById('ws-emoji-btn');
+    if (wsIn && document.activeElement !== wsIn) wsIn.value = state.workspaceName;
+    if (wsEm) wsEm.textContent = state.workspaceEmoji || '🎀';
+  }
+
+  function renderSidebar() {
+    const navItems = [
+      ['home',      '🏠', 'Home Dashboard'],
+      ['calendar',  '📅', 'Master Calendar'],
+      ['timetable', '🗓️', 'Timetable & GPA'],
+      ['projects',  '💼', 'Projects & Moots'],
+      ['habits',    '✨', 'Habits & Mood']
+    ];
+    document.getElementById('sidebar-nav').innerHTML = navItems.map(([id, ic, lbl]) => `
+      <button class="nav-item ${ui.tab === id ? 'active' : ''}" onclick="App.goTab('${id}')">
+        <span>${ic} ${lbl}</span>
+      </button>
+    `).join('');
+
+    document.getElementById('sidebar-sem-select').innerHTML = `
+      <select class="field" style="min-height:34px; padding:4px 8px; font-weight:700;" onchange="App.setSemester(this.value)">
+        ${state.semesters.map(s => `<option value="${s.id}" ${s.id === state.activeSemesterId ? 'selected' : ''}>🌸 ${escapeHtml(s.name)}${s.archived ? ' (Arch)' : ''}</option>`).join('')}
+      </select>
+    `;
+
+    const semClasses = state.classes.filter(c => c.semesterId === state.activeSemesterId);
+    document.getElementById('sidebar-class-list').innerHTML = semClasses.length === 0
+      ? `<div style="font-size:11px; color:var(--text-muted); padding:6px;">No classes yet</div>`
+      : semClasses.map(c => `
+          <button class="nav-item ${(ui.tab === 'class' || ui.tab === 'topic') && ui.activeClassId === c.id ? 'active' : ''}" onclick="App.openClass('${c.id}')">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(c.icon || '🎀')} ${escapeHtml(c.name)}</span>
+          </button>
+        `).join('');
+  }
+
+  function renderTopbar() {
+    const crumbs = document.getElementById('topbar-crumbs');
+    const acts = document.getElementById('topbar-actions');
+
+    if (ui.tab === 'home') {
+      crumbs.innerHTML = `<span>${escapeHtml(state.workspaceEmoji)} ${escapeHtml(state.dashboardTitle)}</span>`;
+      acts.innerHTML = `
+        <button class="btn btn-sm hide-xs" onclick="App.openCustomizeModal()">🎨 Customize</button>
+        <button class="btn btn-sm btn-pink" onclick="App.openClassModal()">+ Class</button>
+      `;
+    } else if (ui.tab === 'class') {
+      const cls = state.classes.find(c => c.id === ui.activeClassId);
+      crumbs.innerHTML = `<button class="btn btn-sm" onclick="App.goTab('home')">← Home</button> <span>${escapeHtml(cls?.icon || '🎀')} ${escapeHtml(cls?.name || '')}</span>`;
+      acts.innerHTML = `<button class="btn btn-sm" onclick="App.openClassModal('${cls?.id}')">✎ Edit</button>`;
+    } else if (ui.tab === 'topic') {
+      const cls = state.classes.find(c => c.id === ui.activeClassId);
+      const t = cls?.todos?.find(x => x.id === ui.activeTopicId);
+      crumbs.innerHTML = `<button class="btn btn-sm" onclick="App.openClass('${cls?.id}')">← ${escapeHtml(cls?.name || 'Class')}</button> <span>${escapeHtml(t?.topic || 'Note')}</span>`;
+      acts.innerHTML = `
+        <button class="btn btn-sm btn-soft" onclick="App.openFlashcards()">🧠 Quiz</button>
+        <button class="btn btn-sm" onclick="App.openHistoryModal()">🕒</button>
+        <button class="btn btn-sm hide-xs" onclick="window.print()">🖨️ PDF</button>
+        <button class="btn btn-sm btn-pink" onclick="App.exportTopicMd()">⬇ .md</button>
+      `;
+    } else {
+      const titles = { calendar: '📅 Master Calendar', timetable: '🗓️ Timetable & GPA', projects: '💼 Projects & Moots', habits: '✨ Habits & Mood' };
+      crumbs.innerHTML = `<span>${titles[ui.tab] || ''}</span>`;
+      acts.innerHTML = `<button class="btn btn-sm" onclick="App.goTab('home')">🏠 Home</button>`;
+    }
+  }
+
+  function renderMain() {
+    applyThemeAndFonts();
+    renderSidebar();
+    renderTopbar();
+    syncPomoUI();
+    hideSlashMenu();
+
+    const canvas = document.getElementById('main-canvas');
+    if (ui.tab === 'home') canvas.innerHTML = renderHomeHTML();
+    else if (ui.tab === 'calendar') canvas.innerHTML = renderMasterCalendarHTML();
+    else if (ui.tab === 'timetable') canvas.innerHTML = renderTimetableAndGpaHTML();
+    else if (ui.tab === 'projects') canvas.innerHTML = renderProjectsHTML();
+    else if (ui.tab === 'habits') canvas.innerHTML = renderHabitsHTML();
+    else if (ui.tab === 'class') canvas.innerHTML = renderClassWorkspaceHTML();
+    else if (ui.tab === 'topic') canvas.innerHTML = renderTopicEditorHTML();
+  }
+
+  // ===========================================================================
+  // VIEW 1: HOME DASHBOARD (CLEAN BLANK SLATE)
+  // ===========================================================================
+  function renderHomeHTML() {
+    const w = state.widgets;
+    const today = todayISO();
+    const allEv = getAllSyncedEvents().filter(e => !e.done);
+    const focusEv = allEv.filter(e => {
+      const d = daysUntil(e.date);
+      return d !== null && d <= 7;
+    }).sort((a, b) => a.date.localeCompare(b.date));
+
+    const semClasses = state.classes.filter(c => c.semesterId === state.activeSemesterId);
+    const curAff = state.affirmations[state.affirmationIndex] || state.affirmations[0] || '';
+
+    const last7 = Array.from({ length: 7 }, (_, i) => {
+      const iso = dateOffset(i - 6);
+      const lbl = new Date(iso + 'T00:00:00').toLocaleDateString([], { weekday: 'narrow' });
+      return { iso, lbl, count: state.studyLog[iso] || 0 };
+    });
+    const maxLog = Math.max(1, ...last7.map(x => x.count));
+
+    return `
+      <div style="max-width:1440px; margin:0 auto; display:flex; flex-direction:column; gap:16px;">
+        <!-- Editable Top Title -->
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button onclick="App.openEmojiPicker('workspace')" style="background:none; border:none; font-size:28px; cursor:pointer;">${escapeHtml(state.workspaceEmoji)}</button>
+          <input class="clean" style="font-size:24px; font-weight:700;" value="${escapeHtml(state.dashboardTitle)}" oninput="App.updateDashboardTitle(this.value)" />
+        </div>
+
+        <!-- Daily Affirmation Bar -->
+        ${w.affirmation ? `
+          <div class="callout" style="padding:10px 14px; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:16px;">🩷</span>
+            <span class="hide-xs" style="font-size:12px; font-weight:700; font-style:italic; white-space:nowrap;">Daily Affirmation:</span>
+            <input class="clean" style="font-size:13px; font-style:italic; font-weight:600;" value="${escapeHtml(curAff)}" oninput="App.editAffirmation(this.value)" />
+            <button class="btn btn-sm" onclick="App.openAddAffirmationModal()" title="Add affirmation">+</button>
+            ${state.affirmations.length > 1 ? `<button class="btn btn-sm" onclick="App.nextAffirmation()">✨ Next</button>` : ''}
+          </div>
+        ` : ''}
+
+        <!-- Collapsible Today & Next 7 Days Focus Strip -->
+        ${w.focusStrip && focusEv.length > 0 ? `
+          <div class="card card-pad">
+            <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="App.toggleFocusStrip()">
+              <div style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:8px;">
+                <span>⚡ Today & Next 7 Days Focus</span>
+                <span class="pill">${focusEv.length} due</span>
+              </div>
+              <span style="font-size:11px; color:var(--text-muted);">${state.focusStripOpen ? '▾ Hide' : '▸ Show'}</span>
+            </div>
+            ${state.focusStripOpen ? `
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                ${focusEv.slice(0, 8).map(ev => {
+                  const d = daysUntil(ev.date);
+                  const tag = d < 0 ? 'Overdue' : d === 0 ? 'Today' : `In ${d}d`;
+                  return `
+                    <button class="btn btn-sm" onclick="App.openDayDrawer('${ev.date}')" style="border-left:3px solid ${ev.color};">
+                      <span>${escapeHtml(ev.title)}</span>
+                      <span style="font-size:10px; color:var(--accent);">(${tag})</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+
+        <!-- 3-COLUMN BENTO DASHBOARD -->
+        <div class="dash-grid">
+          <!-- LEFT BENTO COLUMN -->
+          <div class="dash-col">
+            ${w.moodFrame ? `
+              <div class="card" style="padding:8px; position:relative;">
+                <div style="border-radius:12px; overflow:hidden;">${renderMedia(state.moodFrameMedia, true)}</div>
+                <button class="btn btn-sm" style="position:absolute; top:14px; right:14px;" onclick="App.openMediaModal()">✎ Edit</button>
+              </div>
+            ` : ''}
+
+            ${w.pomodoro ? `
+              <div class="card card-pad" style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <b style="font-size:12px;">🍅 Pomodoro Studio</b>
+                  <span class="pill" style="font-size:10px;">Today: ${state.studyLog[today] || 0}</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px;">
+                  ${[['focus', state.pomoConfig.focus + 'm'], ['short', state.pomoConfig.short + 'm'], ['long', state.pomoConfig.long + 'm']].map(([m, l]) => `
+                    <button class="btn btn-sm ${ui.pomo.mode === m ? 'btn-pink' : 'btn-soft'}" onclick="App.setPomoMode('${m}')">${l}</button>
+                  `).join('')}
+                </div>
+                <div id="dash-pomo-time" style="text-align:center; font-size:30px; font-weight:700; color:var(--accent);">${formatMMSS(ui.pomo.left)}</div>
+                <div style="display:flex; gap:6px;">
+                  <button id="dash-pomo-btn" class="btn btn-pink" style="flex:1;" onclick="App.togglePomo()">${ui.pomo.running ? '⏸ Pause' : '▶ Start'}</button>
+                  <button class="btn" onclick="App.resetPomo()">↺</button>
+                </div>
+
+                <!-- Weekly Study Hours Bar Chart -->
+                <div style="padding-top:8px; border-top:1px solid var(--border);">
+                  <div style="font-size:10px; color:var(--text-muted); font-weight:700; margin-bottom:6px;">Weekly Focus Sessions</div>
+                  <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px; align-items:end; height:40px;">
+                    ${last7.map(d => `
+                      <div style="display:flex; flex-direction:column; align-items:center; gap:2px; height:100%; justify-content:flex-end;">
+                        <div style="width:100%; background:var(--accent); border-radius:4px; height:${Math.max(12, Math.round((d.count / maxLog) * 100))}%; opacity:${d.count ? 1 : 0.2};"></div>
+                        <span style="font-size:9px; color:var(--text-muted);">${d.lbl}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            ${w.ambient ? `
+              <div class="card card-pad" style="display:flex; flex-direction:column; gap:7px;">
+                <b style="font-size:12px;">🌧️ Cozy Ambient Sound</b>
+                ${[['rain', '🌧️ Rain'], ['brown', '🤎 Brown'], ['library', '📚 Library']].map(([k, lbl]) => {
+                  const ch = AmbientMixer.channels[k];
+                  return `
+                    <div style="display:flex; align-items:center; gap:6px; font-size:11px;">
+                      <button class="btn btn-sm ${ch.playing ? 'btn-pink' : ''}" style="min-height:28px; width:92px; justify-content:flex-start;" onclick="AmbientMixer.toggle('${k}')">${lbl}</button>
+                      <input type="range" min="0" max="0.6" step="0.02" value="${ch.vol}" oninput="AmbientMixer.setVol('${k}', this.value)" style="flex:1; accent-color:var(--accent);" />
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- CENTER BENTO COLUMN: CLASSES GALLERY -->
+          <div class="dash-col">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <h2 style="margin:0; font-size:17px;">Classes</h2>
+                <span class="pill">${semClasses.length}</span>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${state.semesters.map(s => `
+                  <button class="btn btn-sm ${s.id === state.activeSemesterId ? 'btn-pink' : ''}" onclick="App.setSemester('${s.id}')">${escapeHtml(s.name)}</button>
+                `).join('')}
+                <button class="btn btn-sm btn-soft" onclick="App.openSemesterModal()">+ Sem</button>
+                <button class="btn btn-sm btn-pink" onclick="App.openClassModal()">+ New Class</button>
+              </div>
+            </div>
+
+            ${semClasses.length === 0 ? `
+              <div class="empty-dashed">
+                <div style="font-size:30px;">🎀</div>
+                <b style="font-size:14px; color:var(--accent);">No classes in this semester yet</b>
+                <div style="font-size:11px; color:var(--text-muted); max-width:340px;">Add your own subjects with Pinterest Pin covers, syllabus trackers, attendance logs, and notes.</div>
+                <button class="btn btn-pink" onclick="App.openClassModal()">+ Add Class</button>
+              </div>
+            ` : `
+              <div class="classes-grid">
+                ${semClasses.map(cls => {
+                  const mods = cls.modules || [];
+                  const totalChecks = mods.length * 3;
+                  const doneChecks = mods.reduce((acc, m) => acc + (m.lecture ? 1 : 0) + (m.notes ? 1 : 0) + (m.revised ? 1 : 0), 0);
+                  const sylPct = totalChecks ? Math.round((doneChecks / totalChecks) * 100) : 0;
+                  return `
+                    <div class="card" style="overflow:hidden; display:flex; flex-direction:column;">
+                      <div style="position:relative;">
+                        ${renderMedia(cls.media, false)}
+                        <button class="btn btn-sm" style="position:absolute; top:10px; right:10px;" onclick="App.openClassModal('${cls.id}')">✎ Edit</button>
+                      </div>
+                      <div style="padding:12px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:8px; cursor:pointer;" onclick="App.openClass('${cls.id}')">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                          <span style="font-weight:700; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                            ${escapeHtml(cls.icon || '🎀')} ${escapeHtml(cls.name)}
+                          </span>
+                          <span class="pill" style="font-size:10px;">Open →</span>
+                        </div>
+                        <div>
+                          <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted); margin-bottom:4px;">
+                            <span>Syllabus Progress</span>
+                            <b style="color:var(--accent);">${sylPct}%</b>
+                          </div>
+                          <div class="prog-track"><div class="prog-fill" style="width:${sylPct}%;"></div></div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- RIGHT BENTO COLUMN -->
+          <div class="dash-col">
+            ${w.miniCal ? renderMiniCalendarHTML() : ''}
+
+            ${w.reminders ? `
+              <div class="card card-pad" style="display:flex; flex-direction:column; gap:8px;">
+                <div class="callout" style="padding:4px 10px; font-size:11px; font-weight:700; font-style:italic; width:fit-content;">-reminders</div>
+                ${state.reminders.length === 0 ? `<div style="font-size:11px; color:var(--text-muted);">No reminders yet</div>` : state.reminders.map(r => `
+                  <div style="display:flex; align-items:center; gap:8px; font-size:12px;">
+                    <input type="checkbox" class="pink-check" ${r.done ? 'checked' : ''} onchange="App.toggleReminder('${r.id}')" />
+                    <span style="flex:1; ${r.done ? 'text-decoration:line-through; opacity:0.5;' : ''}">${escapeHtml(r.text)}</span>
+                    ${r.recurrence !== 'once' ? `<span style="font-size:9px; color:var(--accent); font-weight:700;">${r.recurrence}</span>` : ''}
+                    <button onclick="App.deleteReminder('${r.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">×</button>
+                  </div>
+                `).join('')}
+                <form onsubmit="App.addInlineReminder(event)" style="display:flex; gap:5px; margin-top:2px;">
+                  <input id="rem-in" class="field" style="min-height:32px; padding:4px 8px;" placeholder="+ reminder..." />
+                  <select id="rem-rec" class="field" style="width:76px; min-height:32px; padding:4px;">
+                    <option value="once">Once</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                  </select>
+                  <button class="btn btn-sm btn-pink">+</button>
+                </form>
+              </div>
+            ` : ''}
+
+            ${w.exams ? `
+              <div class="card card-pad" style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <b style="font-size:12px;">🎯 Upcoming Exams</b>
+                  <button class="btn btn-sm btn-soft" onclick="App.openExamModal()">+ Add Exam</button>
+                </div>
+                ${state.exams.length === 0 ? `<div style="font-size:11px; color:var(--text-muted);">No exams scheduled yet</div>` : state.exams.map(ex => {
+                  const d = daysUntil(ex.date);
+                  const lbl = d === null ? '' : d < 0 ? `${Math.abs(d)}d ago` : d === 0 ? 'TODAY!' : `${d}d left`;
+                  return `
+                    <div style="padding:8px 10px; border-radius:12px; background:var(--bg-soft); border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                      <div style="min-width:0;">
+                        <div style="font-size:12px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(ex.title)}</div>
+                        <div style="font-size:10px; color:var(--text-muted);">${escapeHtml(ex.date)}</div>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:4px;">
+                        <span class="pill" style="font-size:10px;">${lbl}</span>
+                        <button onclick="App.deleteExam('${ex.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">×</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            ${w.hydration ? `
+              <div class="card card-pad">
+                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-bottom:8px;">
+                  <span>💧 Hydration</span>
+                  <span style="color:var(--accent);">${state.hydration}/8 cups</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(8,1fr); gap:4px;">
+                  ${Array.from({ length: 8 }, (_, i) => `
+                    <button onclick="App.setHydration(${state.hydration === i + 1 ? i : i + 1})" style="height:30px; border-radius:8px; border:1px solid var(--border); background:${i < state.hydration ? 'var(--accent-soft)' : 'var(--bg-soft)'}; cursor:pointer; font-size:12px;">
+                      ${i < state.hydration ? '💧' : '○'}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${w.scratchpad ? `
+              <div class="card card-pad" style="background:var(--postit-bg); border-color:var(--border-strong);">
+                <div style="font-size:11px; font-weight:700; color:var(--accent); margin-bottom:6px;">📌 Pink Post-It</div>
+                <textarea class="clean" rows="3" style="font-size:12px; line-height:1.5; resize:vertical;" placeholder="Write a quick note..." oninput="App.updateScratchpad(this.value)">${escapeHtml(state.scratchpad)}</textarea>
+              </div>
+            ` : ''}
+
+            ${w.battery ? renderBatteryWidget() : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMiniCalendarHTML() {
+    const d = ui.miniCalDate;
+    const y = d.getFullYear(), m = d.getMonth();
+    const first = new Date(y, m, 1).getDay();
+    const days = new Date(y, m + 1, 0).getDate();
+    const today = todayISO();
+    const evDates = new Set(getAllSyncedEvents().map(e => e.date));
+
+    let cells = '';
+    for (let i = 0; i < first; i++) cells += `<div></div>`;
+    for (let day = 1; day <= days; day++) {
+      const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const isT = iso === today;
+      cells += `
+        <button onclick="App.openDayDrawer('${iso}')" style="position:relative; height:30px; border-radius:8px; border:none; font-family:inherit; font-size:11px; font-weight:700; cursor:pointer; background:${isT ? 'var(--accent)' : 'transparent'}; color:${isT ? 'var(--accent-on)' : 'var(--text)'};">
+          ${day}
+          ${evDates.has(iso) ? `<span style="position:absolute; bottom:2px; left:50%; transform:translateX(-50%); width:4px; height:4px; border-radius:999px; background:${isT ? '#fff' : 'var(--accent)'};"></span>` : ''}
+        </button>
+      `;
+    }
+
+    return `
+      <div class="card card-pad" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b style="font-size:12px;">📅 ${d.toLocaleString('default', { month: 'short', year: 'numeric' })}</b>
+          <div style="display:flex; gap:4px;">
+            <button class="btn btn-sm" style="min-height:24px; padding:0 8px;" onclick="App.shiftMiniCal(-1)">‹</button>
+            <button class="btn btn-sm" style="min-height:24px; padding:0 8px;" onclick="App.shiftMiniCal(1)">›</button>
+          </div>
+        </div>
+        <div class="cal-grid-7" style="text-align:center; font-size:9px; color:var(--text-muted); font-weight:700;">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div class="cal-grid-7" style="gap:2px;">${cells}</div>
+        <button class="btn btn-sm btn-soft" style="width:100%;" onclick="App.goTab('calendar')">Open Master Calendar →</button>
+      </div>
+    `;
+  }
+
+  // ===========================================================================
+  // VIEW 2: MASTER CALENDAR (MONTHLY & WEEKLY + SLIDE-OVER DAY DRAWER)
+  // ===========================================================================
+  function renderMasterCalendarHTML() {
+    const d = ui.calDate;
+    const y = d.getFullYear(), m = d.getMonth();
+    const today = todayISO();
+    const allEv = getAllSyncedEvents();
+
+    let bodyHTML = '';
+    if (ui.calMode === 'month') {
+      const first = new Date(y, m, 1).getDay();
+      const days = new Date(y, m + 1, 0).getDate();
+      let cells = '';
+      for (let i = 0; i < first; i++) cells += `<div class="cal-cell" style="opacity:0.35; cursor:default;"></div>`;
+      for (let day = 1; day <= days; day++) {
+        const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const evs = allEv.filter(e => e.date === iso);
+        cells += `
+          <div class="cal-cell ${iso === today ? 'is-today' : ''}" onclick="App.openDayDrawer('${iso}')">
+            <div style="font-size:11px; font-weight:700; display:flex; justify-content:space-between;">
+              <span>${day}</span>
+              ${evs.length ? `<span style="font-size:9px; color:var(--accent);">${evs.length}</span>` : ''}
+            </div>
+            ${evs.slice(0, 3).map(e => `
+              <div style="font-size:10px; padding:2px 5px; border-radius:6px; background:var(--bg-soft); border-left:3px solid ${e.color}; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; ${e.done ? 'text-decoration:line-through; opacity:0.5;' : ''}">
+                ${escapeHtml(e.title)}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      bodyHTML = `
+        <div style="overflow-x:auto;">
+          <div style="min-width:600px;">
+            <div class="cal-grid-7" style="text-align:center; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="cal-grid-7">${cells}</div>
+          </div>
+        </div>
+      `;
+    } else {
+      const start = new Date(d);
+      start.setDate(start.getDate() - start.getDay());
+      const weekCols = Array.from({ length: 7 }, (_, i) => {
+        const cur = new Date(start);
+        cur.setDate(start.getDate() + i);
+        const iso = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
+        const evs = allEv.filter(e => e.date === iso);
+        return `
+          <div class="cal-cell ${iso === today ? 'is-today' : ''}" style="min-height:220px;" onclick="App.openDayDrawer('${iso}')">
+            <div style="font-size:12px; font-weight:700; padding-bottom:6px; border-bottom:1px solid var(--border);">
+              ${cur.toLocaleDateString([], { weekday: 'short', day: 'numeric' })}
+            </div>
+            ${evs.map(e => `
+              <div style="font-size:11px; padding:5px 7px; border-radius:8px; background:var(--bg-soft); border-left:3px solid ${e.color}; ${e.done ? 'text-decoration:line-through; opacity:0.5;' : ''}">
+                ${escapeHtml(e.title)}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+      bodyHTML = `<div style="overflow-x:auto;"><div class="cal-grid-7" style="min-width:640px;">${weekCols}</div></div>`;
+    }
+
+    return `
+      <div style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:20px;">📅 Master Calendar</h2>
+            <div style="font-size:11px; color:var(--text-muted);">Tap any date to view, check off, or add tasks.</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <button class="btn btn-sm ${ui.calMode === 'month' ? 'btn-pink' : ''}" onclick="App.setCalMode('month')">Month</button>
+            <button class="btn btn-sm ${ui.calMode === 'week' ? 'btn-pink' : ''}" onclick="App.setCalMode('week')">Week</button>
+            <button class="btn btn-sm" onclick="App.shiftCal(-1)">‹</button>
+            <span class="pill">${d.toLocaleString('default', { month: 'long', year: 'numeric' })}</span>
+            <button class="btn btn-sm" onclick="App.shiftCal(1)">›</button>
+            <button class="btn btn-sm btn-pink" onclick="App.openDayDrawer('${today}')">+ Add Task</button>
+          </div>
+        </div>
+        ${bodyHTML}
+      </div>
+    `;
+  }
+
+  function renderDayDrawer() {
+    const drawer = document.getElementById('day-drawer');
+    const bd = document.getElementById('day-drawer-backdrop');
+    if (!ui.drawerDate) {
+      drawer.classList.remove('open');
+      bd.classList.remove('open');
+      return;
+    }
+    const iso = ui.drawerDate;
+    const evs = getEventsForDate(iso);
+
+    drawer.innerHTML = `
+      <div style="padding:14px 16px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:10px; font-weight:700; color:var(--accent); text-transform:uppercase;">Day Task Drawer</div>
+          <b style="font-size:15px;">${escapeHtml(iso)}</b>
+        </div>
+        <button class="btn btn-sm" onclick="App.closeDayDrawer()">✕</button>
+      </div>
+      <div style="flex:1; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:10px;">
+        ${evs.length === 0 ? `<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:18px 0;">No tasks scheduled on this day 🌸</div>` : evs.map(e => `
+          <div style="padding:10px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border); border-left:4px solid ${e.color}; display:flex; align-items:start; gap:10px;">
+            ${e.kind !== 'exam' ? `<input type="checkbox" class="pink-check" ${e.done ? 'checked' : ''} onchange="App.toggleSyncedEvent('${e.kind}','${e.id}','${e.clsId || ''}')" />` : '<span>🎯</span>'}
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:12px; font-weight:700; ${e.done ? 'text-decoration:line-through; opacity:0.5;' : ''}">${escapeHtml(e.title)}</div>
+              <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">${escapeHtml(e.badge)}</div>
+            </div>
+            ${e.kind === 'task' ? `<button onclick="App.deleteTask('${e.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">🗑</button>` : ''}
+          </div>
+        `).join('')}
+
+        <form onsubmit="App.addDrawerTask(event,'${iso}')" style="margin-top:8px; padding:12px; border-radius:14px; background:var(--bg-main); border:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
+          <b style="font-size:12px; color:var(--accent);">+ Add Task to ${escapeHtml(iso)}</b>
+          <input id="dr-title" class="field" required placeholder="Task title..." />
+          <select id="dr-target" class="field">
+            <option value="task">✨ Personal Task</option>
+            ${state.classes.map(c => `<option value="class:${c.id}">📚 Class: ${escapeHtml(c.name)}</option>`).join('')}
+          </select>
+          <button type="submit" class="btn btn-pink">Add to Day</button>
+        </form>
+      </div>
+    `;
+    drawer.classList.add('open');
+    bd.classList.add('open');
+  }
+
+  // ===========================================================================
+  // VIEW 3: TIMETABLE & GPA CALCULATOR (CLEAN BLANK SLATE)
+  // ===========================================================================
+  function renderTimetableAndGpaHTML() {
+    const scaleArr = GPA_SCALES[state.gpaScale] || GPA_SCALES['8'];
+    const mapPts = Object.fromEntries(scaleArr.map(x => [x.grade, x.pts]));
+
+    let semCreds = 0, semWeighted = 0;
+    (state.gpaCourses || []).forEach(c => {
+      const cr = Number(c.credits) || 0;
+      const pt = mapPts[c.grade] ?? 0;
+      semCreds += cr;
+      semWeighted += cr * pt;
+    });
+    const sgpa = semCreds ? (semWeighted / semCreds) : 0;
+    const prevCr = Number(state.prevCredits) || 0;
+    const prevCg = Number(state.prevCgpa) || 0;
+    const totalCr = semCreds + prevCr;
+    const cgpa = totalCr ? ((prevCg * prevCr + semWeighted) / totalCr) : sgpa;
+
+    return `
+      <div style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:24px;">
+        <!-- TIMETABLE SECTION -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <h2 style="margin:0; font-size:20px;">🗓️ Weekly Class Timetable</h2>
+            <div style="display:flex; gap:8px;">
+              ${state.timetable.length ? `<button class="btn btn-sm btn-danger" onclick="App.clearTimetable()">Clear Grid</button>` : ''}
+              <button class="btn btn-sm btn-pink" onclick="App.openTimetableModal()">+ Add Class Slot</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:12px;">
+            ${DAYS_MON_SAT.map(day => {
+              const slots = (state.timetable || []).filter(t => t.day === day).sort((a, b) => a.time.localeCompare(b.time));
+              return `
+                <div class="card card-pad" style="display:flex; flex-direction:column; gap:8px;">
+                  <div class="pill" style="justify-content:center;">${day}</div>
+                  ${slots.length === 0 ? `<div style="font-size:11px; color:var(--text-muted); text-align:center; padding:14px 0;">Empty</div>` : slots.map(s => `
+                    <div style="padding:10px; border-radius:12px; background:${escapeHtml(s.color || 'var(--bg-soft)')}; color:#3b1828; display:flex; flex-direction:column; gap:3px;">
+                      <div style="font-size:10px; font-weight:700; opacity:0.8;">🕒 ${escapeHtml(s.time)}</div>
+                      <b style="font-size:12px;">${escapeHtml(s.course)}</b>
+                      ${s.room ? `<div style="font-size:10px;">${escapeHtml(s.room)}</div>` : ''}
+                      <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+                        <button onclick="App.deleteTimetableSlot('${s.id}')" style="background:rgba(255,255,255,0.65); border:none; border-radius:6px; padding:2px 6px; font-size:10px; cursor:pointer;">🗑</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- GPA CALCULATOR SECTION -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <h2 style="margin:0; font-size:20px;">🎓 Semester GPA / CGPA Calculator</h2>
+            <select class="field" style="width:auto; font-weight:700;" onchange="App.setGpaScale(this.value)">
+              <option value="8" ${state.gpaScale === '8' ? 'selected' : ''}>8-Point Scale</option>
+              <option value="10" ${state.gpaScale === '10' ? 'selected' : ''}>10-Point Scale</option>
+              <option value="4" ${state.gpaScale === '4' ? 'selected' : ''}>4-Point Scale</option>
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px;">
+            <div class="card card-pad"><div style="font-size:11px; color:var(--text-muted);">Semester SGPA</div><div style="font-size:26px; font-weight:700; color:var(--accent);">${sgpa.toFixed(2)}</div></div>
+            <div class="card card-pad"><div style="font-size:11px; color:var(--text-muted);">Cumulative CGPA</div><div style="font-size:26px; font-weight:700; color:var(--accent);">${cgpa.toFixed(2)}</div></div>
+            <div class="card card-pad"><div style="font-size:11px; color:var(--text-muted);">Credits</div><div style="font-size:26px; font-weight:700;">${semCreds}</div></div>
+          </div>
+
+          <div class="card card-pad" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label style="font-size:11px; font-weight:700; color:var(--text-muted);">Previous CGPA</label>
+              <input type="number" step="0.01" class="field" value="${escapeHtml(state.prevCgpa)}" oninput="App.updateGpaPrev('prevCgpa', this.value)" />
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:700; color:var(--text-muted);">Previous Credits</label>
+              <input type="number" class="field" value="${escapeHtml(state.prevCredits)}" oninput="App.updateGpaPrev('prevCredits', this.value)" />
+            </div>
+          </div>
+
+          <div class="card card-pad" style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <b style="font-size:13px;">Courses</b>
+              <button class="btn btn-sm btn-pink" onclick="App.addGpaCourse()">+ Add Course</button>
+            </div>
+            ${state.gpaCourses.length === 0 ? `<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px 0;">No courses added yet. Click "+ Add Course" to calculate your GPA.</div>` : state.gpaCourses.map(c => `
+              <div style="display:grid; grid-template-columns:1fr 78px 92px 34px; gap:8px; align-items:center;">
+                <input class="field" value="${escapeHtml(c.name)}" oninput="App.updateGpaCourse('${c.id}','name',this.value)" placeholder="Course name" />
+                <input type="number" class="field" value="${escapeHtml(c.credits)}" oninput="App.updateGpaCourse('${c.id}','credits',this.value)" title="Credits" />
+                <select class="field" onchange="App.updateGpaCourse('${c.id}','grade',this.value)">
+                  ${scaleArr.map(s => `<option value="${s.grade}" ${c.grade === s.grade ? 'selected' : ''}>${s.grade} (${s.pts})</option>`).join('')}
+                </select>
+                <button class="btn btn-sm btn-danger" onclick="App.deleteGpaCourse('${c.id}')">×</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ===========================================================================
+  // VIEW 4: PROJECTS & MOOTS HUB (EMPTY KANBAN)
+  // ===========================================================================
+  function renderProjectsHTML() {
+    return `
+      <div style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:20px;">💼 Projects & Moots Hub</h2>
+            <div style="font-size:11px; color:var(--text-muted);">Track internships, moots, papers, and committees. Deadlines sync to Master Calendar.</div>
+          </div>
+          <button class="btn btn-sm btn-pink" onclick="App.openProjectModal()">+ Add Project</button>
+        </div>
+
+        <div class="kanban-grid">
+          ${PROJECT_COLS.map((col, idx) => {
+            const items = (state.projects || []).filter(p => p.status === col);
+            return `
+              <div class="kanban-col">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="pill">${col}</span>
+                  <span style="font-size:11px; color:var(--text-muted);">${items.length}</span>
+                </div>
+                ${items.length === 0 ? `<div style="font-size:11px; color:var(--text-muted); text-align:center; padding:18px 0;">Empty</div>` : items.map(p => `
+                  <div class="card card-pad" style="display:flex; flex-direction:column; gap:6px;">
+                    <b style="font-size:12px;">${escapeHtml(p.title)}</b>
+                    <div style="font-size:10px; color:var(--text-muted);">${escapeHtml(p.kind || 'Project')} • 📅 ${escapeHtml(p.due || 'No date')}</div>
+                    ${p.note ? `<div style="font-size:11px; color:var(--text-muted);">${escapeHtml(p.note)}</div>` : ''}
+                    <div style="display:flex; justify-content:space-between; padding-top:6px; border-top:1px solid var(--border);">
+                      <div style="display:flex; gap:4px;">
+                        ${idx > 0 ? `<button class="btn btn-sm" style="min-height:24px; padding:0 6px;" onclick="App.moveProject('${p.id}','${PROJECT_COLS[idx - 1]}')">←</button>` : ''}
+                        ${idx < PROJECT_COLS.length - 1 ? `<button class="btn btn-sm" style="min-height:24px; padding:0 6px;" onclick="App.moveProject('${p.id}','${PROJECT_COLS[idx + 1]}')">→</button>` : ''}
+                      </div>
+                      <button class="btn btn-sm btn-danger" style="min-height:24px; padding:0 6px;" onclick="App.deleteProject('${p.id}')">🗑</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ===========================================================================
+  // VIEW 5: HABITS & DAILY MOOD (CLEAN BLANK SLATE)
+  // ===========================================================================
+  function renderHabitsHTML() {
+    const d = ui.habitDate;
+    const y = d.getFullYear(), m = d.getMonth();
+    const days = new Date(y, m + 1, 0).getDate();
+    const today = todayISO();
+
+    return `
+      <div style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <h2 style="margin:0; font-size:20px;">✨ Habits & Daily Mood</h2>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn btn-sm" onclick="App.shiftHabitMonth(-1)">‹</button>
+            <span class="pill">${d.toLocaleString('default', { month: 'long', year: 'numeric' })}</span>
+            <button class="btn btn-sm" onclick="App.shiftHabitMonth(1)">›</button>
+            <button class="btn btn-sm btn-pink" onclick="App.openAddHabitModal()">+ Add Habit</button>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <b style="font-size:13px;">Today's Mood (${today}):</b>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${MOODS.map(em => `
+              <button onclick="App.setMood('${today}','${em}')" style="width:40px; height:40px; border-radius:12px; border:1.5px solid ${state.moods[today] === em ? 'var(--accent)' : 'var(--border)'}; background:${state.moods[today] === em ? 'var(--accent-soft)' : 'var(--bg-soft)'}; font-size:18px; cursor:pointer;">${em}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        ${state.habits.length === 0 ? `
+          <div class="empty-dashed">
+            <div style="font-size:28px;">✨</div>
+            <b style="font-size:14px; color:var(--accent);">No habits tracked yet</b>
+            <button class="btn btn-pink" onclick="App.openAddHabitModal()">+ Add Habit</button>
+          </div>
+        ` : `
+          <div class="table-wrap">
+            <table class="pink-table" style="min-width:860px;">
+              <thead>
+                <tr>
+                  <th style="position:sticky; left:0; background:var(--bg-soft); z-index:2; min-width:150px;">Habit</th>
+                  ${Array.from({ length: days }, (_, i) => `<th style="text-align:center; padding:6px 4px; font-size:10px;">${i + 1}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${state.habits.map(hb => `
+                  <tr>
+                    <td style="position:sticky; left:0; background:var(--bg-card); font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                      <span>${escapeHtml(hb.name)}</span>
+                      <button onclick="App.deleteHabit('${hb.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">×</button>
+                    </td>
+                    ${Array.from({ length: days }, (_, i) => {
+                      const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}`;
+                      const key = `${hb.id}_${iso}`;
+                      const on = !!state.habitChecks[key];
+                      return `
+                        <td style="text-align:center; padding:4px;">
+                          <button onclick="App.toggleHabitCheck('${key}')" style="width:24px; height:24px; border-radius:7px; border:1px solid ${on ? 'var(--accent)' : 'var(--border)'}; background:${on ? 'var(--accent)' : 'var(--bg-soft)'}; color:#fff; font-size:11px; cursor:pointer;">
+                            ${on ? '✓' : ''}
+                          </button>
+                        </td>
+                      `;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  // ===========================================================================
+  // VIEW 6: FULL CLASS WORKSPACE
+  // ===========================================================================
+  function renderClassWorkspaceHTML() {
+    const cls = state.classes.find(c => c.id === ui.activeClassId);
+    if (!cls) return `<div style="padding:30px; text-align:center;">Class not found</div>`;
+
+    const att = cls.attendance || { present: 0, total: 0 };
+    const attPct = att.total ? Math.round((att.present / att.total) * 100) : 100;
+
+    return `
+      <div style="max-width:1050px; margin:0 auto; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button onclick="App.openEmojiPicker('class','${cls.id}')" style="background:none; border:none; font-size:32px; cursor:pointer;">${escapeHtml(cls.icon || '🎀')}</button>
+          <input class="clean" style="font-size:24px; font-weight:700;" value="${escapeHtml(cls.name)}" oninput="App.updateClassField('${cls.id}','name',this.value)" />
+        </div>
+
+        <!-- Tags, Attendance & Custom Properties -->
+        <div class="card card-pad" style="display:flex; flex-direction:column; gap:10px; font-size:12px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <b style="width:95px; color:var(--text-muted);">🏷 Tags</b>
+            ${(cls.tags || []).map((t, i) => `<span class="pill">${escapeHtml(t)} <button onclick="App.removeClassTag('${cls.id}',${i})" style="background:none; border:none; color:inherit; cursor:pointer;">×</button></span>`).join('')}
+            <form onsubmit="App.addClassTag(event,'${cls.id}')"><input id="cls-tag-in" class="field" style="width:96px; min-height:30px; padding:4px 8px;" placeholder="+ tag" /></form>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <b style="width:95px; color:var(--text-muted);">📊 Attendance</b>
+            <span class="pill" style="background:${attPct >= 75 ? '#d1fae5' : '#ffe4e6'}; color:${attPct >= 75 ? '#065f46' : '#be123c'};">${att.present}/${att.total} (${attPct}%)</span>
+            <button class="btn btn-sm btn-soft" onclick="App.logAttendance('${cls.id}',true)">+ Present</button>
+            <button class="btn btn-sm" onclick="App.logAttendance('${cls.id}',false)">+ Absent</button>
+          </div>
+          ${(cls.properties || []).map(p => `
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input class="field" style="width:120px; font-weight:700;" value="${escapeHtml(p.key)}" oninput="App.updateClassProp('${cls.id}','${p.id}','key',this.value)" />
+              <input class="field" style="flex:1;" value="${escapeHtml(p.value)}" oninput="App.updateClassProp('${cls.id}','${p.id}','value',this.value)" />
+              <button class="btn btn-sm" onclick="App.deleteClassProp('${cls.id}','${p.id}')">×</button>
+            </div>
+          `).join('')}
+          <div><button class="btn btn-sm btn-soft" onclick="App.addClassProp('${cls.id}')">+ Add a property</button></div>
+        </div>
+
+        <!-- Syllabus Modules + Assignments & Discussions -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px;">
+          <div class="card card-pad" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <b style="font-size:13px;">📚 Syllabus / Modules</b>
+              <button class="btn btn-sm btn-soft" onclick="App.addClassModule('${cls.id}')">+ Add Unit</button>
+            </div>
+            ${(cls.modules || []).length === 0 ? `<div style="font-size:11px; color:var(--text-muted);">No units added yet</div>` : cls.modules.map(m => `
+              <div style="padding:8px; border-radius:12px; background:var(--bg-soft); border:1px solid var(--border); display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; gap:6px;">
+                  <input class="clean" style="font-weight:700; font-size:12px;" value="${escapeHtml(m.name)}" oninput="App.updateModuleName('${cls.id}','${m.id}',this.value)" />
+                  <button onclick="App.deleteClassModule('${cls.id}','${m.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">×</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:11px;">
+                  <label style="display:flex; align-items:center; gap:4px;"><input type="checkbox" class="pink-check" ${m.lecture ? 'checked' : ''} onchange="App.toggleModuleField('${cls.id}','${m.id}','lecture')" /> Lecture</label>
+                  <label style="display:flex; align-items:center; gap:4px;"><input type="checkbox" class="pink-check" ${m.notes ? 'checked' : ''} onchange="App.toggleModuleField('${cls.id}','${m.id}','notes')" /> Notes</label>
+                  <label style="display:flex; align-items:center; gap:4px;"><input type="checkbox" class="pink-check" ${m.revised ? 'checked' : ''} onchange="App.toggleModuleField('${cls.id}','${m.id}','revised')" /> Revised</label>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card card-pad" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="callout" style="padding:8px 12px; font-size:13px; font-weight:700; font-style:italic;">🩷 Assignments</div>
+            ${(cls.assignments || []).map(a => `
+              <div style="display:flex; align-items:center; gap:8px; font-size:12px;">
+                <input type="checkbox" class="pink-check" ${a.done ? 'checked' : ''} onchange="App.toggleClassAssign('${cls.id}','${a.id}')" />
+                <span style="flex:1; ${a.done ? 'text-decoration:line-through; opacity:0.5;' : ''}">${escapeHtml(a.text)}</span>
+                <button onclick="App.deleteClassAssign('${cls.id}','${a.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">×</button>
+              </div>
+            `).join('')}
+            <form onsubmit="App.addClassAssign(event,'${cls.id}')" style="display:flex; gap:6px;">
+              <input id="cls-assign-in" class="field" placeholder="+ Add assignment..." />
+              <button class="btn btn-pink">+</button>
+            </form>
+
+            <div style="padding-top:8px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:6px;">
+              <b style="font-size:12px; color:var(--text-muted);">💬 Discussions</b>
+              <form onsubmit="App.addDiscussion(event,'${cls.id}')" style="display:flex; gap:6px;">
+                <input id="cls-disc-in" class="field" placeholder="Quick note..." />
+                <button class="btn btn-sm btn-soft">Post</button>
+              </form>
+              ${(cls.discussions || []).map(d => `<div style="font-size:11px; padding:6px 8px; border-radius:10px; background:var(--bg-soft);">${escapeHtml(d.text)} <span style="color:var(--text-muted);">(${escapeHtml(d.ts)})</span></div>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-View To-Do Database -->
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <b style="font-size:16px;">To-do Database</b>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${[['table', 'Table'], ['board', 'Kanban'], ['calendar', 'Calendar'], ['stats', 'Stats']].map(([id, lbl]) => `
+              <button class="btn btn-sm ${ui.classDbView === id ? 'btn-pink' : ''}" onclick="App.setClassDbView('${id}')">${lbl}</button>
+            `).join('')}
+            <button class="btn btn-sm btn-pink" onclick="App.addTopic('${cls.id}')">+ New Topic</button>
+          </div>
+        </div>
+
+        ${renderClassDbHTML(cls)}
+      </div>
+    `;
+  }
+
+  function renderClassDbHTML(cls) {
+    const todos = cls.todos || [];
+    if (todos.length === 0) {
+      return `
+        <div class="empty-dashed">
+          <div style="font-size:13px; font-weight:700; color:var(--accent);">No topics or tasks in this class yet</div>
+          <button class="btn btn-sm btn-pink" onclick="App.addTopic('${cls.id}')">+ New Topic</button>
+        </div>
+      `;
+    }
+
+    if (ui.classDbView === 'table') {
+      return `
+        <div class="table-wrap">
+          <table class="pink-table">
+            <thead><tr><th>Topic</th><th>Status</th><th>Type</th><th>Due Date</th><th></th></tr></thead>
+            <tbody>
+              ${todos.map(t => `
+                <tr>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <input class="clean" style="font-weight:700;" value="${escapeHtml(t.topic)}" oninput="App.updateTodo('${cls.id}','${t.id}','topic',this.value)" />
+                      <button class="btn btn-sm btn-soft" onclick="App.openTopic('${cls.id}','${t.id}')">Open ↗</button>
+                    </div>
+                  </td>
+                  <td>
+                    <select class="field" style="min-height:32px; padding:4px 8px;" onchange="App.updateTodo('${cls.id}','${t.id}','status',this.value,true)">
+                      ${STATUS_LIST.map(s => `<option value="${s}" ${t.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td><input class="field" style="min-height:32px; padding:4px 8px;" value="${escapeHtml(t.type || '')}" oninput="App.updateTodo('${cls.id}','${t.id}','type',this.value)" placeholder="Lecture..." /></td>
+                  <td><input type="date" class="field" style="min-height:32px; padding:4px 8px;" value="${escapeHtml(t.due || '')}" onchange="App.updateTodo('${cls.id}','${t.id}','due',this.value,true)" /></td>
+                  <td><button class="btn btn-sm btn-danger" onclick="App.deleteTodo('${cls.id}','${t.id}')">×</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    if (ui.classDbView === 'board') {
+      return `
+        <div class="kanban-grid" style="grid-template-columns:repeat(3, minmax(220px, 1fr));">
+          ${STATUS_LIST.map((st, idx) => `
+            <div class="kanban-col">
+              <span class="pill">${st}</span>
+              ${todos.filter(t => t.status === st).map(t => `
+                <div class="card card-pad" style="display:flex; flex-direction:column; gap:6px;">
+                  <b style="font-size:12px;">${escapeHtml(t.topic)}</b>
+                  <div style="font-size:10px; color:var(--text-muted);">📅 ${escapeHtml(t.due || 'No due date')}</div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <div style="display:flex; gap:4px;">
+                      ${idx > 0 ? `<button class="btn btn-sm" style="min-height:24px; padding:0 6px;" onclick="App.updateTodo('${cls.id}','${t.id}','status','${STATUS_LIST[idx - 1]}',true)">←</button>` : ''}
+                      ${idx < STATUS_LIST.length - 1 ? `<button class="btn btn-sm" style="min-height:24px; padding:0 6px;" onclick="App.updateTodo('${cls.id}','${t.id}','status','${STATUS_LIST[idx + 1]}',true)">→</button>` : ''}
+                    </div>
+                    <button class="btn btn-sm btn-soft" style="min-height:24px;" onclick="App.openTopic('${cls.id}','${t.id}')">Open</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (ui.classDbView === 'calendar') {
+      const dated = todos.filter(t => t.due).sort((a, b) => a.due.localeCompare(b.due));
+      return `
+        <div class="card card-pad" style="display:flex; flex-direction:column; gap:8px;">
+          ${dated.length === 0 ? `<div style="font-size:12px; color:var(--text-muted);">Add Due Dates to topics to see them here (and on Master Calendar).</div>` : dated.map(t => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:12px; background:var(--bg-soft);">
+              <span><b>${escapeHtml(t.due)}</b> — ${escapeHtml(t.topic)}</span>
+              <button class="btn btn-sm btn-soft" onclick="App.openTopic('${cls.id}','${t.id}')">Open</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    const done = todos.filter(t => t.status === 'Done').length;
+    const pct = Math.round((done / todos.length) * 100);
+    return `
+      <div class="card card-pad" style="display:flex; flex-direction:column; gap:10px;">
+        <b>Topic Completion: ${done}/${todos.length} (${pct}%)</b>
+        <div class="prog-track" style="height:12px;"><div class="prog-fill" style="width:${pct}%;"></div></div>
+      </div>
+    `;
+  }
+
+  // ===========================================================================
+  // VIEW 7: BLOCK-BASED NOTE EDITOR + FLASHCARDS + HISTORY
+  // ===========================================================================
+  function getActiveTopic() {
+    const cls = state.classes.find(c => c.id === ui.activeClassId);
+    return cls?.todos?.find(t => t.id === ui.activeTopicId) || null;
+  }
+
+  function renderTopicEditorHTML() {
+    const t = getActiveTopic();
+    if (!t) return `<div style="padding:30px; text-align:center;">Note not found</div>`;
+    if (!Array.isArray(t.blocks) || t.blocks.length === 0) t.blocks = [{ id: uid(), type: 'text', content: '' }];
+
+    return `
+      <div style="max-width:780px; margin:0 auto; display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button onclick="App.openEmojiPicker('topic')" style="background:none; border:none; font-size:32px; cursor:pointer;">${escapeHtml(t.icon || '📝')}</button>
+          <input class="clean" style="font-size:24px; font-weight:700;" value="${escapeHtml(t.topic)}" oninput="App.updateTopicTitle(this.value)" placeholder="Untitled Note" />
+        </div>
+
+        <div class="card card-pad no-print" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-size:10px; font-weight:700; color:var(--text-muted);">Format:</span>
+            <button class="btn btn-sm" onmousedown="event.preventDefault(); App.fmt('bold')"><b>B</b></button>
+            <button class="btn btn-sm" onmousedown="event.preventDefault(); App.fmt('italic')"><i>I</i></button>
+            <button class="btn btn-sm" onmousedown="event.preventDefault(); App.fmt('underline')"><u>U</u></button>
+            <button class="btn btn-sm btn-soft" onmousedown="event.preventDefault(); App.pinkHighlight()">🖍 Pink Highlight</button>
+            <span style="font-size:10px; color:var(--text-muted); margin-left:auto;">Type <b>/</b> for blocks</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding-top:8px; border-top:1px solid var(--border);">
+            <span style="font-size:10px; font-weight:700; color:var(--text-muted);">Templates:</span>
+            ${Object.entries(NOTE_TEMPLATES).map(([k, tpl]) => `
+              <button class="btn btn-sm btn-soft" onclick="App.applyNoteTemplate('${k}')">${tpl.icon} ${tpl.name}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${t.blocks.map((b, i) => renderBlockHTML(b, i, t.blocks.length)).join('')}
+        </div>
+
+        <button class="btn btn-soft no-print" onclick="App.addBlock('text')">+ Add Paragraph</button>
+      </div>
+    `;
+  }
+
+  function renderBlockHTML(b, idx, total) {
+    let inner = '';
+    if (b.type === 'divider') {
+      inner = `<hr style="border:none; border-top:2px solid var(--border); margin:8px 0;" />`;
+    } else if (b.type === 'callout') {
+      inner = `
+        <div class="callout" style="padding:12px; display:flex; gap:10px; align-items:start;">
+          <span>${escapeHtml(b.emoji || '🩷')}</span>
+          <div contenteditable="true" data-bid="${b.id}" data-placeholder="Callout..." oninput="App.onBlockInput(this,'${b.id}')" onkeydown="App.onBlockKey(event,'${b.id}')" class="rich-block" style="flex:1; font-size:13px;">${sanitizeRich(b.content)}</div>
+        </div>
+      `;
+    } else if (b.type === 'quote') {
+      inner = `
+        <div style="border-left:4px solid var(--accent); padding:6px 12px; font-style:italic; background:var(--bg-soft); border-radius:0 10px 10px 0;">
+          <div contenteditable="true" data-bid="${b.id}" data-placeholder="Quote..." oninput="App.onBlockInput(this,'${b.id}')" onkeydown="App.onBlockKey(event,'${b.id}')" class="rich-block" style="font-size:14px;">${sanitizeRich(b.content)}</div>
+        </div>
+      `;
+    } else if (b.type === 'toggle') {
+      inner = `
+        <div class="card card-pad" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-sm btn-soft" style="min-height:24px; padding:0 7px;" onclick="App.toggleBlockOpen('${b.id}')">${b.open ? '▾' : '▸'}</button>
+            <div contenteditable="true" data-bid="${b.id}" data-placeholder="Toggle Question (used in Flashcards)..." oninput="App.onBlockInput(this,'${b.id}')" onkeydown="App.onBlockKey(event,'${b.id}')" class="rich-block" style="flex:1; font-weight:700; font-size:13px;">${sanitizeRich(b.content)}</div>
+          </div>
+          ${b.open ? `<textarea class="field" rows="2" placeholder="Hidden answer / details..." oninput="App.onToggleDetail('${b.id}',this.value)">${escapeHtml(b.details || '')}</textarea>` : ''}
+        </div>
+      `;
+    } else if (b.type === 'todo') {
+      inner = `
+        <div style="display:flex; align-items:start; gap:8px;">
+          <input type="checkbox" class="pink-check" style="margin-top:3px;" ${b.checked ? 'checked' : ''} onchange="App.toggleBlockCheck('${b.id}')" />
+          <div contenteditable="true" data-bid="${b.id}" data-placeholder="To-do..." oninput="App.onBlockInput(this,'${b.id}')" onkeydown="App.onBlockKey(event,'${b.id}')" class="rich-block" style="flex:1; font-size:13px; ${b.checked ? 'text-decoration:line-through; opacity:0.5;' : ''}">${sanitizeRich(b.content)}</div>
+        </div>
+      `;
+    } else if (b.type === 'bullet' || b.type === 'numbered') {
+      inner = `
+        <div style="display:flex; align-items:start; gap:8px; padding-left:8px;">
+          <span style="color:var(--accent); font-weight:700;">${b.type === 'bullet' ? '•' : `${idx + 1}.`}</span>
+          <div contenteditable="true" data-bid="${b.id}" data-placeholder="List item..." oninput="App.onBlockInput(this,'${b.id}')" onkeydown="App.onBlockKey(event,'${b.id}')" class="rich-block" style="flex:1; font-size:13px;">${sanitizeRich(b.content)}</div>
+        </div>
+      `;
+    } else {
+      const sz = b.type === 'h1' ? '22px; font-weight:700;' : b.type === 'h2' ? '18px; font-weight:700;' : b.type === 'h3' ? '15px; font-weight:700;' : '13px; line-height:1.6;';
+      inner = `<div contenteditable="true" data-bid="${b.id}" data-placeholder="Type '/' for commands..." oninput="App.onBlockInput(this,'${b.id}')" onkeydown="App.onBlockKey(event,'${b.id}')" class="rich-block" style="font-size:${sz}">${sanitizeRich(b.content)}</div>`;
+    }
+
+    return `
+      <div style="display:flex; align-items:start; gap:6px;">
+        <div style="flex:1; min-width:0;">${inner}</div>
+        <div class="no-print" style="display:flex; gap:2px; flex-shrink:0;">
+          ${idx > 0 ? `<button class="btn btn-sm" style="min-height:24px; padding:0 6px;" onclick="App.moveBlock('${b.id}',-1)">↑</button>` : ''}
+          ${idx < total - 1 ? `<button class="btn btn-sm" style="min-height:24px; padding:0 6px;" onclick="App.moveBlock('${b.id}',1)">↓</button>` : ''}
+          <button class="btn btn-sm btn-danger" style="min-height:24px; padding:0 6px;" onclick="App.deleteBlock('${b.id}')">×</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function showSlashMenu(el, blockId, filter) {
+    const m = document.getElementById('slash-menu');
+    const r = el.getBoundingClientRect();
+    const list = SLASH_CMDS.filter(c => !filter || c.label.toLowerCase().includes(filter) || c.type.includes(filter));
+    ui.slashCtx = { blockId, filter };
+    m.innerHTML = list.map(c => `
+      <button class="nav-item" style="min-height:32px; padding:5px 8px;" onclick="App.applySlash('${blockId}','${c.type}')">
+        <span><b style="color:var(--accent); margin-right:6px;">${c.icon}</b> ${c.label}</span>
+      </button>
+    `).join('') || `<div style="padding:8px; font-size:11px; color:var(--text-muted);">No match</div>`;
+    m.style.left = Math.min(window.innerWidth - 260, Math.max(10, r.left)) + 'px';
+    m.style.top = Math.min(window.innerHeight - 280, r.bottom + 6) + 'px';
+    m.style.display = 'block';
+  }
+  function hideSlashMenu() { ui.slashCtx = null; document.getElementById('slash-menu').style.display = 'none'; }
+
+  // ===========================================================================
+  // POMODORO ENGINE
+  // ===========================================================================
+  function formatMMSS(s) {
+    const v = Math.max(0, s);
+    return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`;
+  }
+
+  function syncPomoUI() {
+    const str = formatMMSS(ui.pomo.left);
+    const dt = document.getElementById('dash-pomo-time');
+    const db = document.getElementById('dash-pomo-btn');
+    if (dt) dt.textContent = str;
+    if (db) db.textContent = ui.pomo.running ? '⏸ Pause' : '▶ Start';
+
+    const pill = document.getElementById('topbar-pomo-pill');
+    const pt = document.getElementById('tp-time');
+    const pb = document.getElementById('tp-btn');
+    if (pill) {
+      const show = ui.pomo.running || (ui.pomo.started && ui.pomo.left < ui.pomo.total);
+      pill.style.display = show ? 'inline-flex' : 'none';
+      if (pt) pt.textContent = str;
+      if (pb) pb.textContent = ui.pomo.running ? '⏸' : '▶';
+    }
+  }
+
+  // ===========================================================================
+  // PUBLIC APP CONTROLLER (window.App)
+  // ===========================================================================
+  window.App = {
+    closeModal,
+
+    toggleSidebar(force) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (window.innerWidth < 960) {
+        const open = typeof force === 'boolean' ? force : !sb.classList.contains('open-mobile');
+        sb.classList.toggle('open-mobile', open);
+        bd.classList.toggle('open', open);
+      } else {
+        const collapse = typeof force === 'boolean' ? !force : !sb.classList.contains('collapsed-desktop');
+        sb.classList.toggle('collapsed-desktop', collapse);
+      }
+    },
+
+    goTab(tab) { ui.tab = tab; if (window.innerWidth < 960) this.toggleSidebar(false); renderMain(); },
+    openClass(id) { ui.tab = 'class'; ui.activeClassId = id; if (window.innerWidth < 960) this.toggleSidebar(false); renderMain(); },
+    openTopic(clsId, tId) { ui.tab = 'topic'; ui.activeClassId = clsId; ui.activeTopicId = tId; if (window.innerWidth < 960) this.toggleSidebar(false); renderMain(); },
+
+    // Workspace & Home
+    updateWorkspaceName(v) { state.workspaceName = v; saveState(); },
+    updateDashboardTitle(v) { state.dashboardTitle = v; saveState(); renderTopbar(); },
+    editAffirmation(v) { state.affirmations[state.affirmationIndex] = v; saveState(); },
+    nextAffirmation() { state.affirmationIndex = (state.affirmationIndex + 1) % state.affirmations.length; saveState(); renderMain(); },
+    openAddAffirmationModal() {
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>🩷 Add Affirmation</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <form onsubmit="App.saveAffirmation(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <input id="aff-in" class="field" required placeholder="Write a positive affirmation..." />
+          <button type="submit" class="btn btn-pink">Add</button>
+        </form>
+      `);
+    },
+    saveAffirmation(e) {
+      e.preventDefault();
+      const v = document.getElementById('aff-in').value.trim();
+      if (!v) return;
+      state.affirmations.push(v);
+      state.affirmationIndex = state.affirmations.length - 1;
+      saveState(); closeModal(); renderMain();
+    },
+    toggleFocusStrip() { state.focusStripOpen = !state.focusStripOpen; saveState(); renderMain(); },
+    updateScratchpad(v) { state.scratchpad = v; saveState(); },
+    setHydration(n) { state.hydration = n; saveState(); renderMain(); },
+
+    // Pomodoro
+    setPomoMode(mode) {
+      clearInterval(ui.pomo.timer);
+      ui.pomo.running = false; ui.pomo.started = false; ui.pomo.mode = mode;
+      const m = state.pomoConfig[mode] || 25;
+      ui.pomo.total = m * 60; ui.pomo.left = m * 60;
+      renderMain();
+    },
+    togglePomo() {
+      if (ui.pomo.running) {
+        clearInterval(ui.pomo.timer);
+        ui.pomo.running = false;
+        syncPomoUI();
+      } else {
+        ui.pomo.running = true; ui.pomo.started = true;
+        syncPomoUI();
+        ui.pomo.timer = setInterval(() => {
+          ui.pomo.left--;
+          syncPomoUI();
+          if (ui.pomo.left <= 0) {
+            clearInterval(ui.pomo.timer);
+            ui.pomo.running = false; ui.pomo.started = false;
+            if (ui.pomo.mode === 'focus') {
+              const t = todayISO();
+              state.studyLog[t] = (state.studyLog[t] || 0) + 1;
+              saveState();
+            }
+            ui.pomo.left = ui.pomo.total;
+            showToast('Pomodoro session complete! 🌸');
+            renderMain();
+          }
+        }, 1000);
+      }
+    },
+    resetPomo() { clearInterval(ui.pomo.timer); ui.pomo.running = false; ui.pomo.started = false; ui.pomo.left = ui.pomo.total; syncPomoUI(); },
+
+    // Calendar & Day Drawer
+    shiftMiniCal(d) { ui.miniCalDate = new Date(ui.miniCalDate.getFullYear(), ui.miniCalDate.getMonth() + d, 1); renderMain(); },
+    shiftCal(d) {
+      if (ui.calMode === 'month') ui.calDate = new Date(ui.calDate.getFullYear(), ui.calDate.getMonth() + d, 1);
+      else ui.calDate = new Date(ui.calDate.getFullYear(), ui.calDate.getMonth(), ui.calDate.getDate() + d * 7);
+      renderMain();
+    },
+    setCalMode(m) { ui.calMode = m; renderMain(); },
+    openDayDrawer(iso) { ui.drawerDate = iso; renderDayDrawer(); },
+    closeDayDrawer() { ui.drawerDate = null; renderDayDrawer(); },
+    toggleSyncedEvent(kind, id, clsId) {
+      if (kind === 'task') {
+        const t = state.tasks.find(x => x.id === id);
+        if (t) t.done = !t.done;
+      } else if (kind === 'classTodo') {
+        const td = state.classes.find(c => c.id === clsId)?.todos?.find(x => x.id === id);
+        if (td) td.status = td.status === 'Done' ? 'In Progress' : 'Done';
+      } else if (kind === 'project') {
+        const p = state.projects.find(x => x.id === id);
+        if (p) p.status = p.status === 'Done' ? 'Drafting' : 'Done';
+      }
+      saveState(); renderDayDrawer(); renderMain();
+    },
+    deleteTask(id) { state.tasks = state.tasks.filter(x => x.id !== id); saveState(); renderDayDrawer(); renderMain(); },
+    addDrawerTask(e, iso) {
+      e.preventDefault();
+      const title = document.getElementById('dr-title').value.trim();
+      const target = document.getElementById('dr-target').value;
+      if (!title) return;
+      if (target === 'task') {
+        state.tasks.push({ id: uid(), title, date: iso, done: false });
+      } else if (target.startsWith('class:')) {
+        const cls = state.classes.find(c => c.id === target.slice(6));
+        if (cls) cls.todos.push({ id: uid(), topic: title, status: 'Not Started', type: 'Task', due: iso, icon: '📝', history: [], blocks: [{ id: uid(), type: 'text', content: '' }] });
+      }
+      saveState(); renderDayDrawer(); renderMain();
+      showToast('Task added to ' + iso);
+    },
+
+    // Semesters & Classes
+    setSemester(id) { state.activeSemesterId = id; saveState(); renderMain(); },
+    openSemesterModal() {
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>🌸 Manage Semesters</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        ${state.semesters.map(s => `
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input class="field" value="${escapeHtml(s.name)}" oninput="App.renameSem('${s.id}',this.value)" />
+            <button class="btn btn-sm" onclick="App.toggleArchSem('${s.id}')">${s.archived ? 'Unarch' : 'Archive'}</button>
+          </div>
+        `).join('')}
+        <form onsubmit="App.addSem(event)" style="display:flex; gap:6px;">
+          <input id="new-sem" class="field" required placeholder="e.g., Semester 6" />
+          <button class="btn btn-pink">Add</button>
+        </form>
+      `);
+    },
+    renameSem(id, v) { const s = state.semesters.find(x => x.id === id); if (s) { s.name = v; saveState(); renderSidebar(); } },
+    toggleArchSem(id) { const s = state.semesters.find(x => x.id === id); if (s) { s.archived = !s.archived; saveState(); this.openSemesterModal(); renderMain(); } },
+    addSem(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-sem').value.trim();
+      if (!name) return;
+      const ns = { id: uid(), name, archived: false };
+      state.semesters.push(ns); state.activeSemesterId = ns.id;
+      saveState(); closeModal(); renderMain();
+    },
+
+    openClassModal(editId = '') {
+      const ex = editId ? state.classes.find(c => c.id === editId) : null;
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>🎀 ${ex ? 'Edit' : 'Add'} Class</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <form onsubmit="App.saveClass(event,'${editId}')" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:grid; grid-template-columns:64px 1fr; gap:8px;">
+            <input id="cm-ic" class="field" style="text-align:center;" value="${escapeHtml(ex?.icon || '🎀')}" />
+            <input id="cm-nm" class="field" required placeholder="Subject / Class name" value="${escapeHtml(ex?.name || '')}" />
+          </div>
+          <select id="cm-sem" class="field">
+            ${state.semesters.map(s => `<option value="${s.id}" ${(ex?.semesterId || state.activeSemesterId) === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}
+          </select>
+          <input id="cm-med" class="field" placeholder="Pinterest Pin URL (pinterest.com/pin/...) or Image URL" value="${ex?.media?.startsWith('data:') ? '' : escapeHtml(ex?.media || '')}" />
+          <label class="btn btn-soft" style="width:100%;">
+            📷 Or Upload Local Image
+            <input type="file" accept="image/*" onchange="App.uploadImgTo(event,'cm-med')" style="display:none;" />
+          </label>
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            ${ex ? `<button type="button" class="btn btn-danger" onclick="App.deleteClass('${ex.id}')">Delete</button>` : '<span></span>'}
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn" onclick="App.closeModal()">Cancel</button>
+              <button type="submit" class="btn btn-pink">Save</button>
+            </div>
+          </div>
+        </form>
+      `);
+    },
+    async uploadImgTo(e, inputId) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        const data = await compressImage(f);
+        document.getElementById(inputId).value = data;
+        showToast('Image ready! Click Save 🎀');
+      } catch { showToast('Could not load image'); }
+    },
+    saveClass(e, editId) {
+      e.preventDefault();
+      const icon = document.getElementById('cm-ic').value.trim() || '🎀';
+      const name = document.getElementById('cm-nm').value.trim();
+      const semesterId = document.getElementById('cm-sem').value;
+      const media = document.getElementById('cm-med').value.trim();
+      if (!name) return;
+      if (editId) {
+        const c = state.classes.find(x => x.id === editId);
+        if (c) { c.icon = icon; c.name = name; c.semesterId = semesterId; if (media) c.media = media; }
+      } else {
+        state.classes.push({
+          id: uid(), semesterId, icon, name, media, tags: [], attendance: { present: 0, total: 0 },
+          properties: [], discussions: [], modules: [], assignments: [], todos: []
+        });
+      }
+      saveState(); closeModal(); renderMain();
+    },
+    deleteClass(id) {
+      state.classes = state.classes.filter(c => c.id !== id);
+      if (ui.activeClassId === id) ui.tab = 'home';
+      saveState(); closeModal(); renderMain(); showToast('Class deleted');
+    },
+
+    openMediaModal() {
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>🎀 Aesthetic Mood Frame</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <input id="mm-url" class="field" placeholder="Paste Pinterest Pin URL or Image URL (blank for minimal bow)" value="${state.moodFrameMedia?.startsWith('data:') ? '' : escapeHtml(state.moodFrameMedia || '')}" />
+        <label class="btn btn-soft" style="width:100%;">📷 Upload Image <input type="file" accept="image/*" onchange="App.uploadImgTo(event,'mm-url')" style="display:none;" /></label>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="btn" onclick="App.closeModal()">Cancel</button>
+          <button class="btn btn-pink" onclick="App.saveMoodMedia()">Save</button>
+        </div>
+      `);
+    },
+    saveMoodMedia() { state.moodFrameMedia = document.getElementById('mm-url').value.trim(); saveState(); closeModal(); renderMain(); },
+
+    // Reminders & Exams
+    addInlineReminder(e) {
+      e.preventDefault();
+      const text = document.getElementById('rem-in').value.trim();
+      const recurrence = document.getElementById('rem-rec').value;
+      if (!text) return;
+      state.reminders.push({ id: uid(), text, done: false, recurrence, lastReset: recurrence === 'weekly' ? isoWeekKey() : todayISO() });
+      saveState(); renderMain();
+    },
+    toggleReminder(id) { const r = state.reminders.find(x => x.id === id); if (r) { r.done = !r.done; saveState(); renderMain(); } },
+    deleteReminder(id) { state.reminders = state.reminders.filter(x => x.id !== id); saveState(); renderMain(); },
+
+    openExamModal() {
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>🎯 Add Exam</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <form onsubmit="App.saveExam(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <input id="ex-t" class="field" required placeholder="Exam title" />
+          <input id="ex-d" class="field" required type="date" value="${dateOffset(7)}" />
+          <button type="submit" class="btn btn-pink">Save Exam</button>
+        </form>
+      `);
+    },
+    saveExam(e) {
+      e.preventDefault();
+      state.exams.push({ id: uid(), title: document.getElementById('ex-t').value.trim(), date: document.getElementById('ex-d').value });
+      saveState(); closeModal(); renderMain();
+    },
+    deleteExam(id) { state.exams = state.exams.filter(x => x.id !== id); saveState(); renderMain(); },
+
+    // Timetable & GPA
+    openTimetableModal() {
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>🗓️ Add Class Slot</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <form onsubmit="App.saveTimetableSlot(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <select id="tt-day" class="field">${DAYS_MON_SAT.map(d => `<option value="${d}">${d}</option>`).join('')}</select>
+          <input id="tt-time" class="field" required placeholder="e.g., 10:00 - 11:00" />
+          <input id="tt-course" class="field" required placeholder="Subject name" />
+          <input id="tt-room" class="field" placeholder="Room / Faculty (optional)" />
+          <select id="tt-col" class="field">
+            <option value="#ffd9e7">Blush Pink</option>
+            <option value="#f3d9fa">Lavender Pink</option>
+            <option value="#ffe5d9">Peach Milk</option>
+            <option value="#d8f3dc">Sage Cream</option>
+          </select>
+          <button type="submit" class="btn btn-pink">Add Slot</button>
+        </form>
+      `);
+    },
+    saveTimetableSlot(e) {
+      e.preventDefault();
+      state.timetable.push({
+        id: uid(), day: document.getElementById('tt-day').value, time: document.getElementById('tt-time').value.trim(),
+        course: document.getElementById('tt-course').value.trim(), room: document.getElementById('tt-room').value.trim(),
+        color: document.getElementById('tt-col').value
+      });
+      saveState(); closeModal(); renderMain();
+    },
+    deleteTimetableSlot(id) { state.timetable = state.timetable.filter(x => x.id !== id); saveState(); renderMain(); },
+    clearTimetable() { state.timetable = []; saveState(); renderMain(); showToast('Timetable cleared'); },
+
+    setGpaScale(s) { state.gpaScale = s; saveState(); renderMain(); },
+    updateGpaPrev(f, v) { state[f] = Number(v) || 0; saveState(); renderMain(); },
+    addGpaCourse() { state.gpaCourses.push({ id: uid(), name: '', credits: 4, grade: GPA_SCALES[state.gpaScale][0].grade }); saveState(); renderMain(); },
+    updateGpaCourse(id, f, v) { const c = state.gpaCourses.find(x => x.id === id); if (c) { c[f] = f === 'credits' ? Number(v) : v; saveState(); renderMain(); } },
+    deleteGpaCourse(id) { state.gpaCourses = state.gpaCourses.filter(x => x.id !== id); saveState(); renderMain(); },
+
+    // Projects
+    openProjectModal() {
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>💼 Add Project</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <form onsubmit="App.saveProject(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <input id="pr-t" class="field" required placeholder="Project / Application title" />
+          <input id="pr-k" class="field" placeholder="Category (Internship, Moot, Paper...)" />
+          <input id="pr-d" class="field" type="date" />
+          <input id="pr-n" class="field" placeholder="Notes..." />
+          <button type="submit" class="btn btn-pink">Add Project</button>
+        </form>
+      `);
+    },
+    saveProject(e) {
+      e.preventDefault();
+      state.projects.push({ id: uid(), title: document.getElementById('pr-t').value.trim(), kind: document.getElementById('pr-k').value.trim(), status: 'Researching', due: document.getElementById('pr-d').value, note: document.getElementById('pr-n').value.trim() });
+      saveState(); closeModal(); renderMain();
+    },
+    moveProject(id, st) { const p = state.projects.find(x => x.id === id); if (p) { p.status = st; saveState(); renderMain(); } },
+    deleteProject(id) { state.projects = state.projects.filter(x => x.id !== id); saveState(); renderMain(); },
+
+    // Habits & Mood
+    shiftHabitMonth(d) { ui.habitDate = new Date(ui.habitDate.getFullYear(), ui.habitDate.getMonth() + d, 1); renderMain(); },
+    setMood(iso, em) { state.moods[iso] = em; saveState(); renderMain(); },
+    toggleHabitCheck(key) { state.habitChecks[key] = !state.habitChecks[key]; saveState(); renderMain(); },
+    openAddHabitModal() {
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>✨ Add Habit</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <form onsubmit="App.saveHabit(event)" style="display:flex; gap:8px;">
+          <input id="hb-nm" class="field" required placeholder="Habit name..." />
+          <button class="btn btn-pink">Add</button>
+        </form>
+      `);
+    },
+    saveHabit(e) { e.preventDefault(); state.habits.push({ id: uid(), name: document.getElementById('hb-nm').value.trim() }); saveState(); closeModal(); renderMain(); },
+    deleteHabit(id) { state.habits = state.habits.filter(x => x.id !== id); saveState(); renderMain(); },
+
+    // Class Workspace
+    updateClassField(id, f, v) { const c = state.classes.find(x => x.id === id); if (c) { c[f] = v; saveState(); renderSidebar(); renderTopbar(); } },
+    addClassTag(e, id) { e.preventDefault(); const v = document.getElementById('cls-tag-in').value.trim(); const c = state.classes.find(x => x.id === id); if (v && c) { c.tags.push(v); saveState(); renderMain(); } },
+    removeClassTag(id, i) { const c = state.classes.find(x => x.id === id); if (c) { c.tags.splice(i, 1); saveState(); renderMain(); } },
+    logAttendance(id, p) { const c = state.classes.find(x => x.id === id); if (c) { c.attendance.total++; if (p) c.attendance.present++; saveState(); renderMain(); } },
+    addClassProp(id) { const c = state.classes.find(x => x.id === id); if (c) { c.properties.push({ id: uid(), key: 'Property', value: '' }); saveState(); renderMain(); } },
+    updateClassProp(id, pid, f, v) { const p = state.classes.find(x => x.id === id)?.properties?.find(x => x.id === pid); if (p) { p[f] = v; saveState(); } },
+    deleteClassProp(id, pid) { const c = state.classes.find(x => x.id === id); if (c) { c.properties = c.properties.filter(x => x.id !== pid); saveState(); renderMain(); } },
+    addClassModule(id) { const c = state.classes.find(x => x.id === id); if (c) { c.modules.push({ id: uid(), name: `Unit ${c.modules.length + 1}`, lecture: false, notes: false, revised: false }); saveState(); renderMain(); } },
+    updateModuleName(id, mid, v) { const m = state.classes.find(x => x.id === id)?.modules?.find(x => x.id === mid); if (m) { m.name = v; saveState(); } },
+    toggleModuleField(id, mid, f) { const m = state.classes.find(x => x.id === id)?.modules?.find(x => x.id === mid); if (m) { m[f] = !m[f]; saveState(); renderMain(); } },
+    deleteClassModule(id, mid) { const c = state.classes.find(x => x.id === id); if (c) { c.modules = c.modules.filter(x => x.id !== mid); saveState(); renderMain(); } },
+    addClassAssign(e, id) { e.preventDefault(); const v = document.getElementById('cls-assign-in').value.trim(); const c = state.classes.find(x => x.id === id); if (v && c) { c.assignments.push({ id: uid(), text: v, done: false }); saveState(); renderMain(); } },
+    toggleClassAssign(id, aid) { const a = state.classes.find(x => x.id === id)?.assignments?.find(x => x.id === aid); if (a) { a.done = !a.done; saveState(); renderMain(); } },
+    deleteClassAssign(id, aid) { const c = state.classes.find(x => x.id === id); if (c) { c.assignments = c.assignments.filter(x => x.id !== aid); saveState(); renderMain(); } },
+    addDiscussion(e, id) { e.preventDefault(); const v = document.getElementById('cls-disc-in').value.trim(); const c = state.classes.find(x => x.id === id); if (v && c) { c.discussions.unshift({ id: uid(), text: v, ts: 'Just now' }); saveState(); renderMain(); } },
+    setClassDbView(v) { ui.classDbView = v; renderMain(); },
+    addTopic(id) { const c = state.classes.find(x => x.id === id); if (c) { c.todos.push({ id: uid(), topic: 'Untitled Topic', status: 'Not Started', type: '', due: '', icon: '📝', history: [], blocks: [{ id: uid(), type: 'text', content: '' }] }); saveState(); renderMain(); } },
+    updateTodo(cid, tid, f, v, rer = false) { const t = state.classes.find(x => x.id === cid)?.todos?.find(x => x.id === tid); if (t) { t[f] = v; saveState(); if (rer) renderMain(); } },
+    deleteTodo(cid, tid) { const c = state.classes.find(x => x.id === cid); if (c) { c.todos = c.todos.filter(x => x.id !== tid); saveState(); renderMain(); } },
+
+    // Block Editor, Flashcards & History
+    updateTopicTitle(v) { const t = getActiveTopic(); if (t) { t.topic = v; saveState(); renderTopbar(); } },
+    fmt(cmd) { try { document.execCommand(cmd, false, null); } catch {} },
+    pinkHighlight() {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) { showToast('Select text first to highlight 🖍'); return; }
+      const r = sel.getRangeAt(0);
+      const mk = document.createElement('mark');
+      mk.className = 'pink-hl';
+      try { r.surroundContents(mk); } catch {}
+    },
+    applyNoteTemplate(k) {
+      const t = getActiveTopic();
+      if (!t || !NOTE_TEMPLATES[k]) return;
+      t.blocks = [...t.blocks, ...NOTE_TEMPLATES[k].blocks()];
+      saveState(); renderMain(); showToast(`Inserted ${NOTE_TEMPLATES[k].name}`);
+    },
+    onBlockInput(el, bid) {
+      const b = getActiveTopic()?.blocks?.find(x => x.id === bid);
+      if (!b) return;
+      b.content = sanitizeRich(el.innerHTML);
+      saveState();
+      const raw = (el.textContent || '').trim();
+      if (raw.startsWith('/')) showSlashMenu(el, bid, raw.slice(1).toLowerCase());
+      else if (ui.slashCtx?.blockId === bid) hideSlashMenu();
+    },
+    onBlockKey(e, bid) {
+      const t = getActiveTopic();
+      const idx = t?.blocks?.findIndex(x => x.id === bid);
+      if (idx === undefined || idx === -1) return;
+      if (e.key === 'Escape') { hideSlashMenu(); return; }
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        const nb = { id: uid(), type: 'text', content: '' };
+        t.blocks.splice(idx + 1, 0, nb);
+        saveState(); renderMain();
+        setTimeout(() => document.querySelector(`[data-bid="${nb.id}"]`)?.focus(), 20);
+      }
+    },
+    applySlash(bid, type) {
+      hideSlashMenu();
+      const b = getActiveTopic()?.blocks?.find(x => x.id === bid);
+      if (!b) return;
+      b.type = type; b.content = '';
+      if (type === 'toggle') { b.details = ''; b.open = true; }
+      if (type === 'callout') b.emoji = '🩷';
+      saveState(); renderMain();
+    },
+    addBlock(type) { const t = getActiveTopic(); if (t) { t.blocks.push({ id: uid(), type, content: '' }); saveState(); renderMain(); } },
+    toggleBlockOpen(bid) { const b = getActiveTopic()?.blocks?.find(x => x.id === bid); if (b) { b.open = !b.open; saveState(); renderMain(); } },
+    onToggleDetail(bid, v) { const b = getActiveTopic()?.blocks?.find(x => x.id === bid); if (b) { b.details = v; saveState(); } },
+    toggleBlockCheck(bid) { const b = getActiveTopic()?.blocks?.find(x => x.id === bid); if (b) { b.checked = !b.checked; saveState(); renderMain(); } },
+    moveBlock(bid, dir) {
+      const t = getActiveTopic();
+      const i = t?.blocks?.findIndex(x => x.id === bid);
+      if (i === undefined || i < 0 || i + dir < 0 || i + dir >= t.blocks.length) return;
+      [t.blocks[i], t.blocks[i + dir]] = [t.blocks[i + dir], t.blocks[i]];
+      saveState(); renderMain();
+    },
+    deleteBlock(bid) { const t = getActiveTopic(); if (t) { t.blocks = t.blocks.length <= 1 ? [{ id: uid(), type: 'text', content: '' }] : t.blocks.filter(x => x.id !== bid); saveState(); renderMain(); } },
+
+    openFlashcards() {
+      const t = getActiveTopic();
+      const cards = (t?.blocks || []).filter(b => b.type === 'toggle' && stripHtml(b.content));
+      if (cards.length === 0) { showToast('Add Toggle Q&A blocks on this page to use Flashcard Mode! 🧠'); return; }
+      ui.flashcards = { cards, idx: 0, flipped: false, mastered: 0 };
+      this.renderFlashcardModal();
+    },
+    renderFlashcardModal() {
+      const f = ui.flashcards;
+      const cur = f.cards[f.idx];
+      openModal(`
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b>🧠 Active Recall (${f.idx + 1}/${f.cards.length})</b>
+          <button class="btn btn-sm" onclick="App.closeModal()">✕</button>
+        </div>
+        <div class="card card-pad" style="min-height:160px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:12px; background:var(--bg-soft); cursor:pointer;" onclick="App.flipFlashcard()">
+          <span class="pill">${f.flipped ? 'Answer' : 'Question (Tap to Flip)'}</span>
+          <div style="font-size:15px; font-weight:700;">${escapeHtml(f.flipped ? (cur.details || 'No answer written') : stripHtml(cur.content))}</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:8px;">
+          <button class="btn" onclick="App.nextFlashcard(false)">Review Again</button>
+          <button class="btn btn-pink" onclick="App.nextFlashcard(true)">Mastered ✓</button>
+        </div>
+      `);
+    },
+    flipFlashcard() { ui.flashcards.flipped = !ui.flashcards.flipped; this.renderFlashcardModal(); },
+    nextFlashcard(mastered) {
+      if (mastered) ui.flashcards.mastered++;
+      ui.flashcards.idx++;
+      ui.flashcards.flipped = false;
+      if (ui.flashcards.idx >= ui.flashcards.cards.length) {
+        closeModal();
+        showToast(`Done! Mastered ${ui.flashcards.mastered}/${ui.flashcards.cards.length} 🧠🌸`);
+      } else {
+        this.renderFlashcardModal();
+      }
+    },
+
+    openHistoryModal() {
+      const t = getActiveTopic();
+      if (!t) return;
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>🕒 Version History</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <button class="btn btn-pink" onclick="App.saveSnapshot()">+ Save Snapshot Now</button>
+        ${(t.history || []).map(s => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:10px; background:var(--bg-soft); font-size:11px;">
+            <span>${new Date(s.ts).toLocaleString()} (${s.blocks.length} blocks)</span>
+            <button class="btn btn-sm" onclick="App.restoreSnapshot('${s.id}')">Restore</button>
+          </div>
+        `).join('') || `<div style="font-size:11px; color:var(--text-muted); text-align:center;">No snapshots yet</div>`}
+      `);
+    },
+    saveSnapshot() {
+      const t = getActiveTopic();
+      if (!t) return;
+      t.history = t.history || [];
+      t.history.unshift({ id: uid(), ts: Date.now(), blocks: JSON.parse(JSON.stringify(t.blocks)) });
+      saveState(); this.openHistoryModal(); showToast('Snapshot saved 🕒');
+    },
+    restoreSnapshot(sid) {
+      const t = getActiveTopic();
+      const s = t?.history?.find(x => x.id === sid);
+      if (s) { t.blocks = JSON.parse(JSON.stringify(s.blocks)); saveState(); closeModal(); renderMain(); showToast('Restored snapshot'); }
+    },
+
+    exportTopicMd() {
+      const t = getActiveTopic();
+      if (!t) return;
+      const md = `# ${t.topic}\n\n` + (t.blocks || []).map(b => stripHtml(b.content) + (b.details ? '\n' + b.details : '')).join('\n\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
+      a.download = `${(t.topic || 'note').replace(/[^a-z0-9]/gi, '_')}.md`;
+      a.click();
+    },
+
+    // Emoji, Quick Add, Search, Customize & Reset
+    openEmojiPicker(target, id = '') {
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>🎀 Pick Emoji</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:8px;">
+          ${EMOJIS.map(em => `<button class="btn" style="font-size:20px;" onclick="App.setEmoji('${target}','${id}','${em}')">${em}</button>`).join('')}
+        </div>
+      `);
+    },
+    setEmoji(target, id, em) {
+      if (target === 'workspace') state.workspaceEmoji = em;
+      else if (target === 'class') { const c = state.classes.find(x => x.id === id); if (c) c.icon = em; }
+      else if (target === 'topic') { const t = getActiveTopic(); if (t) t.icon = em; }
+      saveState(); closeModal(); renderMain();
+    },
+
+    openQuickAddModal() {
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>＋ Quick Add</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <form onsubmit="App.saveQuickAdd(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <input id="qa-title" class="field" required placeholder="Task, reminder, or class name..." />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <select id="qa-kind" class="field">
+              <option value="task">📅 Calendar Task</option>
+              <option value="reminder">🩷 Reminder</option>
+              <option value="newclass">🎀 New Class</option>
+              ${state.classes.map(c => `<option value="class:${c.id}">📚 To-Do in ${escapeHtml(c.name)}</option>`).join('')}
+            </select>
+            <input id="qa-date" class="field" type="date" value="${todayISO()}" />
+          </div>
+          <button type="submit" class="btn btn-pink">Add Now</button>
+        </form>
+      `);
+    },
+    saveQuickAdd(e) {
+      e.preventDefault();
+      const title = document.getElementById('qa-title').value.trim();
+      const kind = document.getElementById('qa-kind').value;
+      const date = document.getElementById('qa-date').value;
+      if (!title) return;
+      if (kind === 'task') state.tasks.push({ id: uid(), title, date, done: false });
+      else if (kind === 'reminder') state.reminders.push({ id: uid(), text: title, done: false, recurrence: 'once', lastReset: todayISO() });
+      else if (kind === 'newclass') state.classes.push({ id: uid(), semesterId: state.activeSemesterId, icon: '🎀', name: title, media: '', tags: [], attendance: { present: 0, total: 0 }, properties: [], discussions: [], modules: [], assignments: [], todos: [] });
+      else if (kind.startsWith('class:')) {
+        const c = state.classes.find(x => x.id === kind.slice(6));
+        if (c) c.todos.push({ id: uid(), topic: title, status: 'Not Started', type: '', due: date, icon: '📝', history: [], blocks: [{ id: uid(), type: 'text', content: '' }] });
+      }
+      saveState(); closeModal(); renderMain(); showToast('Added! 🌸');
+    },
+
+    openSearchModal() {
+      openModal(`
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input id="srch-in" class="field" autofocus placeholder="Search classes, notes, tasks, projects..." oninput="App.renderSearch(this.value)" />
+          <button class="btn btn-sm" onclick="App.closeModal()">✕</button>
+        </div>
+        <div id="srch-out" style="max-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:4px;"></div>
+      `, true);
+      this.renderSearch('');
+    },
+    renderSearch(q) {
+      const s = (q || '').toLowerCase();
+      const res = [];
+      state.classes.forEach(c => {
+        if (!s || c.name.toLowerCase().includes(s)) res.push({ lbl: `${c.icon} ${c.name}`, sub: 'Class', fn: `App.closeModal(); App.openClass('${c.id}')` });
+        (c.todos || []).forEach(t => { if (!s || t.topic.toLowerCase().includes(s)) res.push({ lbl: `📝 ${t.topic}`, sub: c.name, fn: `App.closeModal(); App.openTopic('${c.id}','${t.id}')` }); });
+      });
+      state.tasks.forEach(t => { if (!s || t.title.toLowerCase().includes(s)) res.push({ lbl: `📅 ${t.title}`, sub: t.date, fn: `App.closeModal(); App.openDayDrawer('${t.date}')` }); });
+      state.projects.forEach(p => { if (!s || p.title.toLowerCase().includes(s)) res.push({ lbl: `💼 ${p.title}`, sub: p.status, fn: `App.closeModal(); App.goTab('projects')` }); });
+      document.getElementById('srch-out').innerHTML = res.slice(0, 18).map(r => `
+        <button class="nav-item" onclick="${r.fn}"><span>${escapeHtml(r.lbl)}</span><span style="font-size:10px; color:var(--text-muted);">${escapeHtml(r.sub)}</span></button>
+      `).join('') || `<div style="text-align:center; font-size:12px; color:var(--text-muted); padding:14px;">No results yet</div>`;
+    },
+
+    openCustomizeModal() {
+      const w = state.widgets;
+      const wList = [
+        ['affirmation', 'Affirmation Bar'], ['moodFrame', 'Mood Frame'],
+        ['focusStrip', 'Focus Strip'], ['pomodoro', 'Pomodoro Studio'],
+        ['ambient', 'Ambient Sound'], ['miniCal', 'Mini Calendar'],
+        ['reminders', 'Reminders'], ['exams', 'Exams Countdown'],
+        ['hydration', 'Hydration Tracker'], ['scratchpad', 'Post-It Scratchpad'],
+        ['battery', 'Battery Progress']
+      ];
+      openModal(`
+        <div style="display:flex; justify-content:space-between;"><b>🎨 Customize Space</b><button class="btn btn-sm" onclick="App.closeModal()">✕</button></div>
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted);">All-Pink Theme</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+          ${[['pastel-blush', 'Pastel Blush'], ['strawberry-milk', 'Strawberry Milk'], ['velvet-rose', 'Velvet Rose']].map(([id, l]) => `
+            <button class="btn btn-sm ${state.theme === id ? 'btn-pink' : ''}" onclick="App.setTheme('${id}')">${l}</button>
+          `).join('')}
+        </div>
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted);">Accent Color</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          ${ACCENT_PRESETS.map(a => `<button onclick="App.setAccent('${a.hex}')" style="width:28px; height:28px; border-radius:999px; background:${a.hex}; border:2px solid var(--border); cursor:pointer;" title="${a.name}"></button>`).join('')}
+          <input type="color" value="${state.accentHex || '#e85d8a'}" onchange="App.setAccent(this.value)" style="width:32px; height:28px; border:none; background:none; cursor:pointer;" />
+          <button class="btn btn-sm" onclick="App.setAccent('')">Reset</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Font Style</div>
+            <select class="field" onchange="App.setFont(this.value)">
+              <option value="mono" ${state.font === 'mono' ? 'selected' : ''}>Typewriter Mono</option>
+              <option value="sans" ${state.font === 'sans' ? 'selected' : ''}>Cozy Sans</option>
+              <option value="serif" ${state.font === 'serif' ? 'selected' : ''}>Editorial Serif</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Background Pattern</div>
+            <select class="field" onchange="App.setPattern(this.value)">
+              <option value="solid" ${state.pattern === 'solid' ? 'selected' : ''}>Solid</option>
+              <option value="dots" ${state.pattern === 'dots' ? 'selected' : ''}>Soft Dots</option>
+              <option value="grid" ${state.pattern === 'grid' ? 'selected' : ''}>Fine Grid</option>
+              <option value="ribbon" ${state.pattern === 'ribbon' ? 'selected' : ''}>Ribbon Blush</option>
+            </select>
+          </div>
+        </div>
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted);">Home Dashboard Widgets</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11px;">
+          ${wList.map(([k, l]) => `
+            <label style="display:flex; align-items:center; gap:6px; padding:6px; border-radius:10px; background:var(--bg-soft); cursor:pointer;">
+              <input type="checkbox" class="pink-check" ${w[k] ? 'checked' : ''} onchange="App.toggleWidget('${k}')" /> ${l}
+            </label>
+          `).join('')}
+        </div>
+        <div style="padding-top:10px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-soft" onclick="App.exportJSON()">💾 Export JSON</button>
+            <label class="btn btn-sm" style="margin:0;">📂 Import JSON<input type="file" accept=".json" onchange="App.importJSONFile(event)" style="display:none;" /></label>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="App.openResetConfirm()">🗑 Clear All Data</button>
+        </div>
+      `, true);
+    },
+    setTheme(t) { state.theme = t; saveState(); applyThemeAndFonts(); this.openCustomizeModal(); },
+    setAccent(h) { state.accentHex = h; saveState(); applyThemeAndFonts(); },
+    setFont(f) { state.font = f; saveState(); applyThemeAndFonts(); },
+    setPattern(p) { state.pattern = p; saveState(); applyThemeAndFonts(); },
+    toggleWidget(k) { state.widgets[k] = !state.widgets[k]; saveState(); renderMain(); },
+
+    openResetConfirm() {
+      openModal(`
+        <b>🗑 Clear All Data / Start Fresh?</b>
+        <div style="font-size:12px; color:var(--text-muted);">This will permanently clear all classes, notes, tasks, and settings on this device. Export a JSON backup first if you want to keep a copy.</div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="btn" onclick="App.openCustomizeModal()">Cancel</button>
+          <button class="btn btn-danger" onclick="App.confirmResetAll()">Yes, Start Fresh</button>
+        </div>
+      `);
+    },
+    confirmResetAll() {
+      state = createCleanSlate();
+      ui.tab = 'home';
+      saveState();
+      closeModal();
+      SpotifyDock.init();
+      renderMain();
+      showToast('Workspace reset to clean slate 🌸');
+    },
+
+    exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = `taniya-studyspace-${todayISO()}.json`;
+      a.click();
+      showToast('Backup JSON downloaded 💾');
+    },
+    importJSONFile(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !Array.isArray(parsed.classes)) throw new Error();
+          state = { ...createCleanSlate(), ...parsed };
+          saveState(); closeModal(); SpotifyDock.init(); renderMain();
+          showToast('Workspace restored 🌸');
+        } catch { showToast('Invalid JSON backup file'); }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    }
+  };
+
+  // Global Shortcuts
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); App.openSearchModal(); }
+    else if (e.key === 'Escape') { closeModal(); hideSlashMenu(); App.closeDayDrawer(); }
+  });
+
+  // Boot
+  processRecurringReminders();
+  SpotifyDock.init();
+  renderMain();
+})();
+</script>
+</body>
+</html>
